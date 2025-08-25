@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image to PDF Converter - Multi-Tools Hub</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header will be dynamically loaded here -->
+    <div id="header-container"></div>
+
+    <main class="container my-4">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h1 class="card-title text-center mb-4">Image to PDF Converter</h1>
+                        
+                        <!-- Tool Description -->
+                        <p class="text-muted text-center mb-4">
+                            Convert your images to PDF format. Support for multiple images in a single PDF.
+                        </p>
+
+                        <!-- Tool Interface -->
+                        <div class="tool-interface">
+                            <!-- Image Upload Area -->
+                            <div class="mb-4">
+                                <div class="upload-area p-4 border rounded text-center" id="dropZone">
+                                    <i class="fas fa-cloud-upload-alt fa-3x mb-3 text-primary"></i>
+                                    <h5>Drag & Drop your images here</h5>
+                                    <p class="text-muted">or</p>
+                                    <input type="file" id="fileInput" class="d-none" accept="image/*" multiple>
+                                    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                                        <i class="fas fa-folder-open me-2"></i>Choose Files
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Image Preview -->
+                            <div class="preview-area mb-4 d-none" id="previewArea">
+                                <h5 class="mb-3">Preview</h5>
+                                <div class="row" id="imagePreviews"></div>
+                            </div>
+
+                            <!-- PDF Options -->
+                            <div class="pdf-options mb-4">
+                                <h5>PDF Options</h5>
+                                
+                                <!-- Page Size -->
+                                <div class="mb-3">
+                                    <label for="pageSize" class="form-label">Page Size</label>
+                                    <select class="form-select" id="pageSize">
+                                        <option value="a4">A4</option>
+                                        <option value="letter">Letter</option>
+                                        <option value="legal">Legal</option>
+                                        <option value="a3">A3</option>
+                                        <option value="a5">A5</option>
+                                    </select>
+                                </div>
+
+                                <!-- Orientation -->
+                                <div class="mb-3">
+                                    <label class="form-label">Orientation</label>
+                                    <div class="btn-group w-100" role="group">
+                                        <input type="radio" class="btn-check" name="orientation" id="portrait" value="portrait" checked>
+                                        <label class="btn btn-outline-primary" for="portrait">Portrait</label>
+                                        
+                                        <input type="radio" class="btn-check" name="orientation" id="landscape" value="landscape">
+                                        <label class="btn btn-outline-primary" for="landscape">Landscape</label>
+                                    </div>
+                                </div>
+
+                                <!-- Margins -->
+                                <div class="mb-3">
+                                    <label for="margins" class="form-label">Margins (mm)</label>
+                                    <input type="number" class="form-control" id="margins" value="10" min="0" max="50">
+                                </div>
+
+                                <!-- Image Fit -->
+                                <div class="mb-3">
+                                    <label class="form-label">Image Fit</label>
+                                    <div class="btn-group w-100" role="group">
+                                        <input type="radio" class="btn-check" name="fit" id="fitContain" value="contain" checked>
+                                        <label class="btn btn-outline-primary" for="fitContain">Contain</label>
+                                        
+                                        <input type="radio" class="btn-check" name="fit" id="fitCover" value="cover">
+                                        <label class="btn btn-outline-primary" for="fitCover">Cover</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="action-buttons mb-4">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <button id="convertBtn" class="btn btn-primary w-100" disabled>
+                                            <i class="fas fa-file-pdf me-2"></i>Convert to PDF
+                                        </button>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <button id="clearBtn" class="btn btn-outline-danger w-100">
+                                            <i class="fas fa-trash me-2"></i>Clear
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Results Area -->
+                            <div class="results-area mb-4 d-none" id="resultsArea">
+                                <div class="alert alert-success">
+                                    <h5 class="alert-heading">Conversion Complete!</h5>
+                                    <p>Your images have been converted to PDF successfully.</p>
+                                    <hr>
+                                    <button id="downloadBtn" class="btn btn-success">
+                                        <i class="fas fa-download me-2"></i>Download PDF
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Statistics -->
+                            <div class="statistics mb-4">
+                                <div class="row text-center">
+                                    <div class="col-md-4">
+                                        <div class="stat-box p-3 border rounded">
+                                            <h5>Images</h5>
+                                            <p id="imageCount" class="mb-0">0</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="stat-box p-3 border rounded">
+                                            <h5>Total Size</h5>
+                                            <p id="totalSize" class="mb-0">0 KB</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="stat-box p-3 border rounded">
+                                            <h5>PDF Pages</h5>
+                                            <p id="pageCount" class="mb-0">-</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ad Section -->
+                <div class="ad-container mt-4">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                         data-ad-slot="XXXXXXXXXX"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer will be dynamically loaded here -->
+    <div id="footer-container"></div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../assets/js/header.js"></script>
+    <script src="../assets/js/footer.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropZone = document.getElementById('dropZone');
+            const fileInput = document.getElementById('fileInput');
+            const previewArea = document.getElementById('previewArea');
+            const imagePreviews = document.getElementById('imagePreviews');
+            const convertBtn = document.getElementById('convertBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const resultsArea = document.getElementById('resultsArea');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const pageSize = document.getElementById('pageSize');
+            const margins = document.getElementById('margins');
+            const imageCount = document.getElementById('imageCount');
+            const totalSize = document.getElementById('totalSize');
+            const pageCount = document.getElementById('pageCount');
+
+            let currentFiles = [];
+            let pdfBlob = null;
+
+            // Prevent default drag behaviors
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, preventDefaults, false);
+                document.body.addEventListener(eventName, preventDefaults, false);
+            });
+
+            // Highlight drop zone when item is dragged over it
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, highlight, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, unhighlight, false);
+            });
+
+            // Handle dropped files
+            dropZone.addEventListener('drop', handleDrop, false);
+            fileInput.addEventListener('change', handleFiles, false);
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            function highlight(e) {
+                dropZone.classList.add('border-primary');
+            }
+
+            function unhighlight(e) {
+                dropZone.classList.remove('border-primary');
+            }
+
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                handleFiles({ target: { files: files } });
+            }
+
+            function handleFiles(e) {
+                const files = Array.from(e.target.files).filter(file => file.type.startsWith('image/'));
+                if (files.length > 0) {
+                    currentFiles = files;
+                    imagePreviews.innerHTML = '';
+                    let totalSizeBytes = 0;
+
+                    files.forEach((file, index) => {
+                        totalSizeBytes += file.size;
+                        const reader = new FileReader();
+                        
+                        reader.onload = function(e) {
+                            const col = document.createElement('div');
+                            col.className = 'col-md-4 mb-3';
+                            
+                            const card = document.createElement('div');
+                            card.className = 'card';
+                            
+                            const img = document.createElement('img');
+                            img.className = 'card-img-top';
+                            img.src = e.target.result;
+                            img.style.maxHeight = '200px';
+                            img.style.objectFit = 'contain';
+                            
+                            const cardBody = document.createElement('div');
+                            cardBody.className = 'card-body p-2';
+                            
+                            const fileName = document.createElement('small');
+                            fileName.className = 'text-muted';
+                            fileName.textContent = file.name;
+                            
+                            cardBody.appendChild(fileName);
+                            card.appendChild(img);
+                            card.appendChild(cardBody);
+                            col.appendChild(card);
+                            imagePreviews.appendChild(col);
+                        };
+                        
+                        reader.readAsDataURL(file);
+                    });
+
+                    previewArea.classList.remove('d-none');
+                    convertBtn.disabled = false;
+                    
+                    // Update statistics
+                    imageCount.textContent = files.length;
+                    totalSize.textContent = formatFileSize(totalSizeBytes);
+                } else {
+                    alert('Please select valid image files.');
+                }
+            }
+
+            function formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+
+            // Convert button click handler
+            convertBtn.addEventListener('click', function() {
+                if (currentFiles.length > 0) {
+                    const { jsPDF } = window.jspdf;
+                    const pdf = new jsPDF({
+                        orientation: document.querySelector('input[name="orientation"]:checked').value,
+                        unit: 'mm',
+                        format: pageSize.value
+                    });
+
+                    const margin = parseInt(margins.value);
+                    const pageWidth = pdf.internal.pageSize.getWidth();
+                    const pageHeight = pdf.internal.pageSize.getHeight();
+                    const contentWidth = pageWidth - (margin * 2);
+                    const contentHeight = pageHeight - (margin * 2);
+                    const fit = document.querySelector('input[name="fit"]:checked').value;
+
+                    let processedImages = 0;
+                    currentFiles.forEach((file, index) => {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            const img = new Image();
+                            img.onload = function() {
+                                let imgWidth = img.width;
+                                let imgHeight = img.height;
+                                let ratio = 1;
+
+                                if (fit === 'contain') {
+                                    const widthRatio = contentWidth / imgWidth;
+                                    const heightRatio = contentHeight / imgHeight;
+                                    ratio = Math.min(widthRatio, heightRatio);
+                                } else {
+                                    const widthRatio = contentWidth / imgWidth;
+                                    const heightRatio = contentHeight / imgHeight;
+                                    ratio = Math.max(widthRatio, heightRatio);
+                                }
+
+                                imgWidth *= ratio;
+                                imgHeight *= ratio;
+
+                                const x = (pageWidth - imgWidth) / 2;
+                                const y = (pageHeight - imgHeight) / 2;
+
+                                if (index > 0) {
+                                    pdf.addPage();
+                                }
+
+                                pdf.addImage(img, 'JPEG', x, y, imgWidth, imgHeight);
+                                processedImages++;
+
+                                if (processedImages === currentFiles.length) {
+                                    pdfBlob = pdf.output('blob');
+                                    
+                                    // Update statistics
+                                    pageCount.textContent = currentFiles.length;
+                                    
+                                    // Show results
+                                    resultsArea.classList.remove('d-none');
+                                    
+                                    // Set up download
+                                    downloadBtn.onclick = function() {
+                                        const link = document.createElement('a');
+                                        link.download = 'converted_images.pdf';
+                                        link.href = URL.createObjectURL(pdfBlob);
+                                        link.click();
+                                    };
+                                }
+                            };
+                            img.src = e.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    });
+                }
+            });
+
+            // Clear button click handler
+            clearBtn.addEventListener('click', function() {
+                currentFiles = [];
+                pdfBlob = null;
+                fileInput.value = '';
+                previewArea.classList.add('d-none');
+                resultsArea.classList.add('d-none');
+                convertBtn.disabled = true;
+                imageCount.textContent = '0';
+                totalSize.textContent = '0 KB';
+                pageCount.textContent = '-';
+            });
+        });
+    </script>
+</body>
+</html> 

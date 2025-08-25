@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Splitter - Multi-Tools Website</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header"></header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card tool-interface">
+                    <div class="card-body">
+                        <h1 class="text-center mb-4">PDF Splitter</h1>
+                        <p class="text-center mb-4">Split your PDF into multiple files</p>
+                        
+                        <!-- Ad Space -->
+                        <div class="ad-container text-center mb-4">
+                            <ins class="adsbygoogle"
+                                 style="display:block"
+                                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                                 data-ad-slot="XXXXXXXXXX"
+                                 data-ad-format="auto"
+                                 data-full-width-responsive="true"></ins>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="upload-area p-5 text-center border rounded" id="dropArea">
+                                <i class="fas fa-cloud-upload-alt fa-3x mb-3"></i>
+                                <h5>Drag & Drop your PDF here</h5>
+                                <p class="text-muted">or</p>
+                                <input type="file" id="fileInput" accept=".pdf" class="d-none">
+                                <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                                    <i class="fas fa-folder-open me-2"></i>Choose File
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="splitMode" class="form-label">Split Mode</label>
+                                    <select class="form-select" id="splitMode" onchange="updateSplitOptions()">
+                                        <option value="range">Page Range</option>
+                                        <option value="every">Every N Pages</option>
+                                        <option value="oddEven">Odd/Even Pages</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3" id="rangeOptions">
+                                    <label for="pageRange" class="form-label">Page Range</label>
+                                    <input type="text" class="form-control" id="pageRange" placeholder="e.g., 1-5,8,11-13">
+                                    <small class="text-muted">Enter page numbers or ranges separated by commas</small>
+                                </div>
+                                <div class="mb-3" id="everyOptions" style="display: none;">
+                                    <label for="everyNPages" class="form-label">Split Every N Pages</label>
+                                    <input type="number" class="form-control" id="everyNPages" min="1" value="1">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="stat-box p-3">
+                                    <h5>Total Pages</h5>
+                                    <p id="totalPages">0</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="stat-box p-3">
+                                    <h5>Files to Create</h5>
+                                    <p id="filesToCreate">0</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div id="previewList" class="list-group">
+                                <!-- Split previews will be listed here -->
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-primary" onclick="splitPDF()" id="splitBtn" disabled>
+                                <i class="fas fa-cut me-2"></i>Split PDF
+                            </button>
+                            <button class="btn btn-outline-primary" onclick="downloadAll()" id="downloadBtn" disabled>
+                                <i class="fas fa-download me-2"></i>Download All
+                            </button>
+                            <button class="btn btn-outline-danger" onclick="clearPDF()">
+                                <i class="fas fa-trash me-2"></i>Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer"></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load header and footer
+        fetch('../header.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('header').innerHTML = data);
+
+        fetch('../footer.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('footer').innerHTML = data);
+
+        const dropArea = document.getElementById('dropArea');
+        const fileInput = document.getElementById('fileInput');
+        const splitBtn = document.getElementById('splitBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        let originalPDF = null;
+        let splitPDFs = [];
+
+        // Prevent default drag behaviors
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, preventDefaults, false);
+            document.body.addEventListener(eventName, preventDefaults, false);
+        });
+
+        // Highlight drop area when item is dragged over it
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropArea.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, unhighlight, false);
+        });
+
+        // Handle dropped files
+        dropArea.addEventListener('drop', handleDrop, false);
+        fileInput.addEventListener('change', handleFiles, false);
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        function highlight(e) {
+            dropArea.classList.add('bg-light');
+        }
+
+        function unhighlight(e) {
+            dropArea.classList.remove('bg-light');
+        }
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles({ target: { files: files } });
+        }
+
+        function handleFiles(e) {
+            const file = e.target.files[0];
+            if (file && file.type === 'application/pdf') {
+                originalPDF = file;
+                loadPDF(file);
+            }
+        }
+
+        function updateSplitOptions() {
+            const splitMode = document.getElementById('splitMode').value;
+            const rangeOptions = document.getElementById('rangeOptions');
+            const everyOptions = document.getElementById('everyOptions');
+
+            if (splitMode === 'range') {
+                rangeOptions.style.display = 'block';
+                everyOptions.style.display = 'none';
+            } else if (splitMode === 'every') {
+                rangeOptions.style.display = 'none';
+                everyOptions.style.display = 'block';
+            } else {
+                rangeOptions.style.display = 'none';
+                everyOptions.style.display = 'none';
+            }
+            updatePreview();
+        }
+
+        async function loadPDF(file) {
+            try {
+                const arrayBuffer = await file.arrayBuffer();
+                const pdfDoc = await PDFLib.PDFDocument.load(arrayBuffer);
+                const pageCount = pdfDoc.getPageCount();
+                document.getElementById('totalPages').textContent = pageCount;
+                splitBtn.disabled = false;
+                updatePreview();
+            } catch (error) {
+                console.error('Error loading PDF:', error);
+                alert('Error loading PDF. Please try again.');
+            }
+        }
+
+        function parsePageRange(range, totalPages) {
+            const pages = new Set();
+            const parts = range.split(',');
+
+            for (const part of parts) {
+                if (part.includes('-')) {
+                    const [start, end] = part.split('-').map(Number);
+                    for (let i = start; i <= end; i++) {
+                        if (i > 0 && i <= totalPages) {
+                            pages.add(i - 1); // Convert to 0-based index
+                        }
+                    }
+                } else {
+                    const page = Number(part);
+                    if (page > 0 && page <= totalPages) {
+                        pages.add(page - 1); // Convert to 0-based index
+                    }
+                }
+            }
+
+            return Array.from(pages).sort((a, b) => a - b);
+        }
+
+        function updatePreview() {
+            if (!originalPDF) return;
+
+            const previewList = document.getElementById('previewList');
+            previewList.innerHTML = '';
+            const totalPages = parseInt(document.getElementById('totalPages').textContent);
+            const splitMode = document.getElementById('splitMode').value;
+            let filesToCreate = 0;
+
+            if (splitMode === 'range') {
+                const range = document.getElementById('pageRange').value;
+                if (range) {
+                    const pages = parsePageRange(range, totalPages);
+                    if (pages.length > 0) {
+                        filesToCreate = 1;
+                        const listItem = document.createElement('div');
+                        listItem.className = 'list-group-item';
+                        listItem.innerHTML = `
+                            <h6>Range: ${range}</h6>
+                            <small class="text-muted">Pages: ${pages.length}</small>
+                        `;
+                        previewList.appendChild(listItem);
+                    }
+                }
+            } else if (splitMode === 'every') {
+                const n = parseInt(document.getElementById('everyNPages').value) || 1;
+                filesToCreate = Math.ceil(totalPages / n);
+                for (let i = 0; i < totalPages; i += n) {
+                    const end = Math.min(i + n, totalPages);
+                    const listItem = document.createElement('div');
+                    listItem.className = 'list-group-item';
+                    listItem.innerHTML = `
+                        <h6>Part ${Math.floor(i / n) + 1}</h6>
+                        <small class="text-muted">Pages: ${i + 1}-${end}</small>
+                    `;
+                    previewList.appendChild(listItem);
+                }
+            } else {
+                filesToCreate = 2;
+                const oddItem = document.createElement('div');
+                oddItem.className = 'list-group-item';
+                oddItem.innerHTML = `
+                    <h6>Odd Pages</h6>
+                    <small class="text-muted">Pages: ${Math.ceil(totalPages / 2)}</small>
+                `;
+                previewList.appendChild(oddItem);
+
+                const evenItem = document.createElement('div');
+                evenItem.className = 'list-group-item';
+                evenItem.innerHTML = `
+                    <h6>Even Pages</h6>
+                    <small class="text-muted">Pages: ${Math.floor(totalPages / 2)}</small>
+                `;
+                previewList.appendChild(evenItem);
+            }
+
+            document.getElementById('filesToCreate').textContent = filesToCreate;
+        }
+
+        async function splitPDF() {
+            if (!originalPDF) return;
+
+            try {
+                const arrayBuffer = await originalPDF.arrayBuffer();
+                const pdfDoc = await PDFLib.PDFDocument.load(arrayBuffer);
+                const totalPages = pdfDoc.getPageCount();
+                const splitMode = document.getElementById('splitMode').value;
+                splitPDFs = [];
+
+                if (splitMode === 'range') {
+                    const range = document.getElementById('pageRange').value;
+                    const pages = parsePageRange(range, totalPages);
+                    if (pages.length > 0) {
+                        const newPdf = await PDFLib.PDFDocument.create();
+                        const copiedPages = await newPdf.copyPages(pdfDoc, pages);
+                        copiedPages.forEach(page => newPdf.addPage(page));
+                        const bytes = await newPdf.save();
+                        splitPDFs.push(new Blob([bytes], { type: 'application/pdf' }));
+                    }
+                } else if (splitMode === 'every') {
+                    const n = parseInt(document.getElementById('everyNPages').value) || 1;
+                    for (let i = 0; i < totalPages; i += n) {
+                        const end = Math.min(i + n, totalPages);
+                        const pages = Array.from({ length: end - i }, (_, j) => i + j);
+                        const newPdf = await PDFLib.PDFDocument.create();
+                        const copiedPages = await newPdf.copyPages(pdfDoc, pages);
+                        copiedPages.forEach(page => newPdf.addPage(page));
+                        const bytes = await newPdf.save();
+                        splitPDFs.push(new Blob([bytes], { type: 'application/pdf' }));
+                    }
+                } else {
+                    // Odd/Even split
+                    const oddPages = Array.from({ length: Math.ceil(totalPages / 2) }, (_, i) => i * 2);
+                    const evenPages = Array.from({ length: Math.floor(totalPages / 2) }, (_, i) => i * 2 + 1);
+
+                    const oddPdf = await PDFLib.PDFDocument.create();
+                    const oddCopiedPages = await oddPdf.copyPages(pdfDoc, oddPages);
+                    oddCopiedPages.forEach(page => oddPdf.addPage(page));
+                    const oddBytes = await oddPdf.save();
+                    splitPDFs.push(new Blob([oddBytes], { type: 'application/pdf' }));
+
+                    const evenPdf = await PDFLib.PDFDocument.create();
+                    const evenCopiedPages = await evenPdf.copyPages(pdfDoc, evenPages);
+                    evenCopiedPages.forEach(page => evenPdf.addPage(page));
+                    const evenBytes = await evenPdf.save();
+                    splitPDFs.push(new Blob([evenBytes], { type: 'application/pdf' }));
+                }
+
+                downloadBtn.disabled = false;
+            } catch (error) {
+                console.error('Error splitting PDF:', error);
+                alert('Error splitting PDF. Please try again.');
+            }
+        }
+
+        function downloadAll() {
+            if (splitPDFs.length === 0) return;
+
+            splitPDFs.forEach((pdf, index) => {
+                const url = URL.createObjectURL(pdf);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `split_${index + 1}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+        }
+
+        function clearPDF() {
+            originalPDF = null;
+            splitPDFs = [];
+            fileInput.value = '';
+            splitBtn.disabled = true;
+            downloadBtn.disabled = true;
+            document.getElementById('totalPages').textContent = '0';
+            document.getElementById('filesToCreate').textContent = '0';
+            document.getElementById('previewList').innerHTML = '';
+            document.getElementById('pageRange').value = '';
+            document.getElementById('everyNPages').value = '1';
+        }
+
+        // Initialize ads
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+</body>
+</html> 

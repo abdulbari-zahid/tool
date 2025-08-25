@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to Base64 Converter - Multi-Tools Hub</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header will be dynamically loaded here -->
+    <div id="header-container"></div>
+
+    <main class="container my-4">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h1 class="card-title text-center mb-4">Text to Base64 Converter</h1>
+                        
+                        <!-- Tool Description -->
+                        <p class="text-muted text-center mb-4">
+                            Convert any text to Base64 encoding instantly. Simply type or paste your text and get the Base64 representation.
+                        </p>
+
+                        <!-- Tool Interface -->
+                        <div class="tool-interface">
+                            <!-- Text Input Area -->
+                            <div class="mb-4">
+                                <label for="textInput" class="form-label">Enter Text</label>
+                                <textarea id="textInput" class="form-control" rows="5" 
+                                    placeholder="Type or paste your text here..."></textarea>
+                            </div>
+
+                            <!-- Conversion Options -->
+                            <div class="conversion-options mb-4">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <button id="encodeBtn" class="btn btn-primary w-100">
+                                            <i class="fas fa-lock me-2"></i>Encode to Base64
+                                        </button>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <button id="clearBtn" class="btn btn-outline-danger w-100">
+                                            <i class="fas fa-trash me-2"></i>Clear
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Result Area -->
+                            <div class="result-area mb-4">
+                                <label for="base64Output" class="form-label">Base64 Output</label>
+                                <div class="position-relative">
+                                    <textarea id="base64Output" class="form-control" rows="5" readonly></textarea>
+                                    <button id="copyBtn" class="btn btn-sm btn-outline-secondary position-absolute top-0 end-0 m-2">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Statistics -->
+                            <div class="statistics mb-4">
+                                <div class="row text-center">
+                                    <div class="col-md-4">
+                                        <div class="stat-box p-3 border rounded">
+                                            <h5>Characters</h5>
+                                            <p id="charCount" class="mb-0">0</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="stat-box p-3 border rounded">
+                                            <h5>Base64 Length</h5>
+                                            <p id="base64Length" class="mb-0">0</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="stat-box p-3 border rounded">
+                                            <h5>Bytes</h5>
+                                            <p id="byteCount" class="mb-0">0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ad Section -->
+                <div class="ad-container mt-4">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                         data-ad-slot="XXXXXXXXXX"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer will be dynamically loaded here -->
+    <div id="footer-container"></div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../assets/js/header.js"></script>
+    <script src="../assets/js/footer.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const textInput = document.getElementById('textInput');
+            const base64Output = document.getElementById('base64Output');
+            const encodeBtn = document.getElementById('encodeBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const charCount = document.getElementById('charCount');
+            const base64Length = document.getElementById('base64Length');
+            const byteCount = document.getElementById('byteCount');
+
+            // Function to encode text to Base64
+            function encodeToBase64(text) {
+                return btoa(encodeURIComponent(text).replace(/%([0-9A-F]{2})/g,
+                    function toSolidBytes(match, p1) {
+                        return String.fromCharCode('0x' + p1);
+                    }));
+            }
+
+            // Function to update statistics
+            function updateStats(text, base64) {
+                charCount.textContent = text.length;
+                base64Length.textContent = base64.length;
+                byteCount.textContent = Math.ceil(text.length * 1.33);
+            }
+
+            // Encode button click handler
+            encodeBtn.addEventListener('click', function() {
+                const text = textInput.value;
+                const base64 = encodeToBase64(text);
+                base64Output.value = base64;
+                updateStats(text, base64);
+            });
+
+            // Clear button click handler
+            clearBtn.addEventListener('click', function() {
+                textInput.value = '';
+                base64Output.value = '';
+                charCount.textContent = '0';
+                base64Length.textContent = '0';
+                byteCount.textContent = '0';
+            });
+
+            // Copy button click handler
+            copyBtn.addEventListener('click', function() {
+                base64Output.select();
+                document.execCommand('copy');
+                
+                // Show feedback
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                }, 2000);
+            });
+
+            // Auto-encode on input
+            textInput.addEventListener('input', function() {
+                const text = this.value;
+                const base64 = encodeToBase64(text);
+                base64Output.value = base64;
+                updateStats(text, base64);
+            });
+        });
+    </script>
+</body>
+</html> 

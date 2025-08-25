@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to PowerPoint Converter - Convert PDF to PPT Online | Free Tool</title>
+    <meta name="description" content="Convert PDF files to PowerPoint presentations online for free. Easy to use PDF to PPT converter with high quality output. No registration required.">
+    <meta name="keywords" content="pdf to powerpoint, pdf to ppt, convert pdf to powerpoint, pdf converter, powerpoint converter, online pdf converter">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.min.js"></script>
+</head>
+<body>
+    <header class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">PDF Tools</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../tools.html">All Tools</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h1 class="text-center mb-4">PDF to PowerPoint Converter</h1>
+                <p class="text-center mb-4">Convert your PDF files to PowerPoint presentations easily and quickly. Our free online tool preserves the quality of your content.</p>
+                
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <form id="conversionForm">
+                            <div class="mb-3">
+                                <label for="pdfFile" class="form-label">Select PDF File</label>
+                                <input type="file" class="form-control" id="pdfFile" accept=".pdf" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="quality" class="form-label">Output Quality</label>
+                                <select class="form-select" id="quality">
+                                    <option value="high">High Quality</option>
+                                    <option value="medium">Medium Quality</option>
+                                    <option value="low">Low Quality</option>
+                                </select>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-exchange-alt me-2"></i>Convert to PowerPoint
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="result" class="mt-4" style="display: none;">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Conversion Result</h5>
+                            <div class="d-grid gap-2">
+                                <a id="downloadLink" class="btn btn-success" download>
+                                    <i class="fas fa-download me-2"></i>Download PowerPoint
+                                </a>
+                                <button id="clearResult" class="btn btn-outline-secondary">
+                                    <i class="fas fa-times me-2"></i>Clear Result
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">How to Convert PDF to PowerPoint</h5>
+                            <ol>
+                                <li>Select your PDF file using the file input above</li>
+                                <li>Choose the desired output quality</li>
+                                <li>Click the "Convert to PowerPoint" button</li>
+                                <li>Wait for the conversion to complete</li>
+                                <li>Download your PowerPoint presentation</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 PDF Tools. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-decoration-none me-2">Privacy Policy</a>
+                    <a href="#" class="text-decoration-none">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/pdf-utils-new.js"></script>
+    <script>
+        // Initialize PDF.js worker
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        document.getElementById('conversionForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const pdfFile = document.getElementById('pdfFile').files[0];
+            const quality = document.getElementById('quality').value;
+            
+            if (!pdfFile) {
+                alert('Please select a PDF file');
+                return;
+            }
+
+            try {
+                // Show loading state
+                const submitButton = e.target.querySelector('button[type="submit"]');
+                const originalText = submitButton.innerHTML;
+                submitButton.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Converting...';
+                submitButton.disabled = true;
+
+                // Convert PDF to PowerPoint
+                const pptxBlob = await PDFUtils.convertPDFToPowerPoint(pdfFile);
+                
+                // Create download link
+                const downloadLink = document.getElementById('downloadLink');
+                downloadLink.href = URL.createObjectURL(pptxBlob);
+                downloadLink.download = pdfFile.name.replace('.pdf', '.pptx');
+                
+                // Show result
+                document.getElementById('result').style.display = 'block';
+                
+                // Reset button
+                submitButton.innerHTML = originalText;
+                submitButton.disabled = false;
+            } catch (error) {
+                console.error('Conversion error:', error);
+                alert('Failed to convert PDF to PowerPoint. Please try again with a different file or check the file format.');
+                
+                // Reset button
+                const submitButton = e.target.querySelector('button[type="submit"]');
+                submitButton.innerHTML = originalText;
+                submitButton.disabled = false;
+            }
+        });
+
+        document.getElementById('clearResult').addEventListener('click', () => {
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('pdfFile').value = '';
+        });
+    </script>
+</body>
+</html> 

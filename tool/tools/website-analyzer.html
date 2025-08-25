@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Analyzer - Analyze Your Website's SEO | SEO Tools</title>
+    <meta name="description" content="Free website analyzer tool powered by AI to analyze your website's SEO performance, technical issues, content quality, and get actionable recommendations.">
+    <meta name="keywords" content="website analyzer, SEO analysis, website audit, technical SEO, content analysis, SEO tools">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <style>
+        .metric-card {
+            transition: transform 0.3s ease;
+            border-left: 4px solid var(--primary-color);
+        }
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+        .issue-item {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            background-color: rgba(74, 107, 255, 0.05);
+        }
+        .issue-item.critical {
+            border-left: 4px solid var(--danger-color);
+        }
+        .issue-item.warning {
+            border-left: 4px solid var(--warning-color);
+        }
+        .issue-item.info {
+            border-left: 4px solid var(--info-color);
+        }
+        .progress {
+            height: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-white shadow-sm py-3">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <a class="navbar-brand" href="../index.html">SEO Tools</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="../index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="backlink-checker.html">Backlink Checker</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="keyword-research.html">Keyword Research</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="website-analyzer.html">Website Analyzer</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h1 class="text-center mb-4">Website Analyzer</h1>
+                <p class="text-center text-muted mb-4">Analyze your website's SEO performance and get actionable recommendations using AI-powered analysis.</p>
+                
+                <!-- Ad Space -->
+                <div class="ad-container text-center mb-4">
+                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="YOUR-AD-CLIENT-ID"
+                         data-ad-slot="YOUR-AD-SLOT"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+
+                <!-- Website Analyzer Form -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <form id="analyzerForm">
+                            <div class="mb-3">
+                                <label for="websiteUrl" class="form-label">Website URL</label>
+                                <input type="url" class="form-control" id="websiteUrl" placeholder="https://example.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="analysisType" class="form-label">Analysis Type</label>
+                                <select class="form-select" id="analysisType">
+                                    <option value="quick">Quick Analysis</option>
+                                    <option value="detailed">Detailed Analysis</option>
+                                    <option value="technical">Technical SEO Analysis</option>
+                                    <option value="content">Content Analysis</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-search me-2"></i>Analyze Website
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div id="results" class="d-none">
+                    <!-- Overall Score -->
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Overall SEO Score</h5>
+                            <div class="text-center mb-4">
+                                <div class="display-4 text-primary" id="overallScore">0</div>
+                                <div class="progress mt-3">
+                                    <div class="progress-bar bg-primary" id="scoreProgress" role="progressbar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key Metrics -->
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <div class="card shadow-sm metric-card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Technical SEO</h6>
+                                    <div class="progress mb-2">
+                                        <div class="progress-bar bg-primary" id="technicalScore" role="progressbar" style="width: 0%"></div>
+                                    </div>
+                                    <p class="mb-0" id="technicalIssues">0 issues found</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card shadow-sm metric-card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Content Quality</h6>
+                                    <div class="progress mb-2">
+                                        <div class="progress-bar bg-success" id="contentScore" role="progressbar" style="width: 0%"></div>
+                                    </div>
+                                    <p class="mb-0" id="contentIssues">0 issues found</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card shadow-sm metric-card">
+                                <div class="card-body">
+                                    <h6 class="card-title">User Experience</h6>
+                                    <div class="progress mb-2">
+                                        <div class="progress-bar bg-info" id="uxScore" role="progressbar" style="width: 0%"></div>
+                                    </div>
+                                    <p class="mb-0" id="uxIssues">0 issues found</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Issues List -->
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Issues Found</h5>
+                            <div id="issuesList">
+                                <!-- Issues will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommendations -->
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Recommendations</h5>
+                            <div id="recommendations" class="text-muted">
+                                <!-- Recommendations will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading Spinner -->
+                <div id="loading" class="text-center d-none">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3">Analyzing website using AI...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>SEO Tools</h5>
+                    <p>Free SEO tools powered by AI to help you improve your website's search engine rankings.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5>Connect With Us</h5>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-2"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p class="mb-0">&copy; 2024 SEO Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script>
+        const GEMINI_API_KEY = "AIzaSyAPYIU6irkmZRrpmDte6LJUcVktJIG_jC8";
+        const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
+
+
+        document.getElementById('analyzerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const websiteUrl = document.getElementById('websiteUrl').value;
+            const analysisType = document.getElementById('analysisType').value;
+            
+            // Show loading spinner
+            document.getElementById('loading').classList.remove('d-none');
+            document.getElementById('results').classList.add('d-none');
+            
+            try {
+                // Call Gemini API for website analysis
+                const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{
+                                text: `Analyze the website ${websiteUrl} with ${analysisType} analysis. Provide detailed analysis including overall SEO score, technical SEO issues, content quality issues, user experience issues, and specific recommendations for improvement. Format the response as follows:
+
+Overall SEO Score: [score]
+Technical SEO Score: [score]
+Content Quality Score: [score]
+User Experience Score: [score]
+
+Technical Issues: [number] issues
+Content Issues: [number] issues
+UX Issues: [number] issues
+
+Issues Found:
+1. [Critical/Warning/Info] [Issue description]
+2. [Critical/Warning/Info] [Issue description]
+...
+
+Recommendations:
+[Detailed recommendations for improvement]`
+                            }]
+                        }],
+                        generationConfig: {
+                            temperature: 0.7,
+                            topK: 40,
+                            topP: 0.95,
+                            maxOutputTokens: 1024,
+                        },
+                        safetySettings: [
+                            {
+                                category: "HARM_CATEGORY_HARASSMENT",
+                                threshold: "BLOCK_MEDIUM_AND_ABOVE"
+                            },
+                            {
+                                category: "HARM_CATEGORY_HATE_SPEECH",
+                                threshold: "BLOCK_MEDIUM_AND_ABOVE"
+                            },
+                            {
+                                category: "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+                                threshold: "BLOCK_MEDIUM_AND_ABOVE"
+                            },
+                            {
+                                category: "HARM_CATEGORY_DANGEROUS_CONTENT",
+                                threshold: "BLOCK_MEDIUM_AND_ABOVE"
+                            }
+                        ]
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(`API request failed: ${errorData.error?.message || response.statusText}`);
+                }
+
+                const data = await response.json();
+                
+                if (!data.candidates || !data.candidates[0] || !data.candidates[0].content) {
+                    throw new Error('Invalid API response format');
+                }
+
+                const analysis = data.candidates[0].content.parts[0].text;
+
+                // Parse the AI response and update the UI
+                updateResults(analysis);
+                
+                // Show results
+                document.getElementById('loading').classList.add('d-none');
+                document.getElementById('results').classList.remove('d-none');
+            } catch (error) {
+                console.error('Error:', error);
+                alert(`Error: ${error.message}`);
+                document.getElementById('loading').classList.add('d-none');
+            }
+        });
+
+        function updateResults(analysis) {
+            // Update overall score
+            const overallScore = extractValue(analysis, 'Overall SEO Score');
+            document.getElementById('overallScore').textContent = overallScore;
+            document.getElementById('scoreProgress').style.width = `${overallScore}%`;
+
+            // Update technical score
+            const technicalScore = extractValue(analysis, 'Technical SEO Score');
+            document.getElementById('technicalScore').style.width = `${technicalScore}%`;
+            document.getElementById('technicalIssues').textContent = extractValue(analysis, 'Technical Issues');
+
+            // Update content score
+            const contentScore = extractValue(analysis, 'Content Quality Score');
+            document.getElementById('contentScore').style.width = `${contentScore}%`;
+            document.getElementById('contentIssues').textContent = extractValue(analysis, 'Content Issues');
+
+            // Update UX score
+            const uxScore = extractValue(analysis, 'User Experience Score');
+            document.getElementById('uxScore').style.width = `${uxScore}%`;
+            document.getElementById('uxIssues').textContent = extractValue(analysis, 'UX Issues');
+
+            // Update issues list
+            document.getElementById('issuesList').innerHTML = formatIssues(analysis);
+
+            // Update recommendations
+            document.getElementById('recommendations').innerHTML = formatRecommendations(analysis);
+        }
+
+        function extractValue(text, key) {
+            const regex = new RegExp(`${key}:\\s*([^\\n]+)`);
+            const match = text.match(regex);
+            return match ? match[1].trim() : '0';
+        }
+
+        function formatIssues(text) {
+            const issuesRegex = /Issues Found:([\s\S]*?)(?=Recommendations:|$)/;
+            const match = text.match(issuesRegex);
+            if (!match) return 'No issues found.';
+
+            const issuesText = match[1].trim();
+            const issues = issuesText.split('\n').filter(line => line.trim());
+            
+            return issues.map(issue => {
+                const severity = issue.includes('Critical') ? 'critical' : 
+                               issue.includes('Warning') ? 'warning' : 'info';
+                return `
+                    <div class="issue-item ${severity}">
+                        <i class="fas fa-${severity === 'critical' ? 'exclamation-circle' : 
+                                        severity === 'warning' ? 'exclamation-triangle' : 'info-circle'} 
+                           me-2"></i>
+                        ${issue}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function formatRecommendations(text) {
+            const recommendationsRegex = /Recommendations:([\s\S]*?)$/;
+            const match = text.match(recommendationsRegex);
+            if (match) {
+                return match[1].trim().replace(/\n/g, '<br>');
+            }
+            return 'No recommendations available.';
+        }
+    </script>
+</body>
+</html> 

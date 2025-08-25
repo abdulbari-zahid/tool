@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Compressor - Compress PDF Files Online</title>
+    <meta name="description" content="Compress PDF files online for free. Reduce PDF file size while maintaining quality.">
+    <meta name="keywords" content="pdf compressor, compress pdf, reduce pdf size, pdf optimization">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="../assets/js/pdf-utils.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Multi-Tools</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#tools">All Tools</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="text-center mb-4">PDF Compressor</h1>
+                
+                <!-- Ad Space -->
+                <div class="ad-container text-center mb-4">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                         data-ad-slot="XXXXXXXXXX"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                </div>
+
+                <!-- Compressor Form -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <form id="compressorForm">
+                            <div class="mb-3">
+                                <label for="pdfFile" class="form-label">Select PDF File</label>
+                                <input type="file" class="form-control" id="pdfFile" accept=".pdf" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="qualitySelect" class="form-label">Compression Quality</label>
+                                <select class="form-select" id="qualitySelect">
+                                    <option value="0.9">High Quality (90%)</option>
+                                    <option value="0.7" selected>Medium Quality (70%)</option>
+                                    <option value="0.5">Low Quality (50%)</option>
+                                </select>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="button" class="btn btn-primary" id="compressButton">
+                                    <i class="fas fa-compress me-2"></i>Compress PDF
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary" id="clearButton">
+                                    <i class="fas fa-trash me-2"></i>Clear
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="card" id="resultsCard" style="display: none;">
+                    <div class="card-body">
+                        <h5 class="card-title">Compression Results</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Original Size:</strong> <span id="originalSize">-</span></p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Compressed Size:</strong> <span id="compressedSize">-</span></p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Reduction:</strong> <span id="reduction">-</span></p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Quality:</strong> <span id="quality">-</span></p>
+                            </div>
+                        </div>
+                        <div class="d-grid gap-2 mt-3">
+                            <button type="button" class="btn btn-success" id="downloadButton">
+                                <i class="fas fa-download me-2"></i>Download Compressed PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Compressions -->
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Recent Compressions</h5>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>File Name</th>
+                                        <th>Original Size</th>
+                                        <th>Compressed Size</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="compressionHistory">
+                                    <!-- History will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Multi-Tools</h5>
+                    <p>Free online tools for everyone</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-12 text-center">
+                    <p class="mb-0">&copy; 2024 Multi-Tools. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Initialize ads
+        (adsbygoogle = window.adsbygoogle || []).push({});
+
+        let currentFile = null;
+        let compressedBlob = null;
+
+        // Format file size
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Calculate reduction percentage
+        function calculateReduction(original, compressed) {
+            return ((original - compressed) / original * 100).toFixed(2) + '%';
+        }
+
+        // Event listeners
+        document.getElementById('compressButton').addEventListener('click', async function() {
+            const fileInput = document.getElementById('pdfFile');
+            const qualitySelect = document.getElementById('qualitySelect');
+            
+            if (!fileInput.files.length) {
+                alert('Please select a PDF file first');
+                return;
+            }
+
+            const file = fileInput.files[0];
+            const quality = parseFloat(qualitySelect.value);
+
+            try {
+                // Show loading state
+                this.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Compressing...';
+                this.disabled = true;
+
+                // Compress PDF
+                compressedBlob = await PDFUtils.compressPDF(file, quality);
+
+                // Update results
+                document.getElementById('originalSize').textContent = formatFileSize(file.size);
+                document.getElementById('compressedSize').textContent = formatFileSize(compressedBlob.size);
+                document.getElementById('reduction').textContent = calculateReduction(file.size, compressedBlob.size);
+                document.getElementById('quality').textContent = (quality * 100) + '%';
+
+                // Show results
+                document.getElementById('resultsCard').style.display = 'block';
+
+                // Add to history
+                addToHistory(file.name, file.size, compressedBlob.size);
+
+            } catch (error) {
+                console.error('Compression error:', error);
+                alert('Failed to compress PDF. Please try again.');
+            } finally {
+                // Reset button state
+                this.innerHTML = '<i class="fas fa-compress me-2"></i>Compress PDF';
+                this.disabled = false;
+            }
+        });
+
+        document.getElementById('downloadButton').addEventListener('click', function() {
+            if (!compressedBlob) {
+                alert('No compressed PDF available');
+                return;
+            }
+
+            const url = URL.createObjectURL(compressedBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'compressed_' + document.getElementById('pdfFile').files[0].name;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        document.getElementById('clearButton').addEventListener('click', function() {
+            document.getElementById('pdfFile').value = '';
+            document.getElementById('resultsCard').style.display = 'none';
+            currentFile = null;
+            compressedBlob = null;
+        });
+
+        // History management
+        function addToHistory(fileName, originalSize, compressedSize) {
+            const historyTable = document.getElementById('compressionHistory');
+            const row = document.createElement('tr');
+            
+            row.innerHTML = `
+                <td>${fileName}</td>
+                <td>${formatFileSize(originalSize)}</td>
+                <td>${formatFileSize(compressedSize)}</td>
+                <td>${new Date().toLocaleString()}</td>
+                <td>
+                    <button class="btn btn-sm btn-outline-primary" onclick="downloadHistoryItem('${fileName}', ${compressedSize})">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </td>
+            `;
+            
+            historyTable.insertBefore(row, historyTable.firstChild);
+            
+            // Limit history to 10 entries
+            while (historyTable.children.length > 10) {
+                historyTable.removeChild(historyTable.lastChild);
+            }
+        }
+
+        // Global function for history actions
+        window.downloadHistoryItem = function(fileName, size) {
+            if (!compressedBlob) {
+                alert('No compressed PDF available');
+                return;
+            }
+
+            const url = URL.createObjectURL(compressedBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'compressed_' + fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        };
+    </script>
+</body>
+</html> 

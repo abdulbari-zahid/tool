@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to Speech Converter - Convert Text to Audio</title>
+    <meta name="description" content="Convert any text to speech and download as MP3. Free online text to speech converter with multiple voices and languages.">
+    <meta name="keywords" content="text to speech, speech converter, text to audio, voice generator, download speech">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Multi-Tools</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#tools">All Tools</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="text-center mb-4">Text to Speech Converter</h1>
+                
+                <!-- Ad Space -->
+                <div class="ad-container text-center mb-4">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                         data-ad-slot="XXXXXXXXXX"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                </div>
+
+                <!-- Converter Form -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <form id="speechForm">
+                            <div class="mb-3">
+                                <label for="textInput" class="form-label">Enter Text</label>
+                                <textarea class="form-control" id="textInput" rows="5" placeholder="Type or paste your text here..." required></textarea>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="voiceSelect" class="form-label">Select Voice</label>
+                                    <select class="form-select" id="voiceSelect">
+                                        <!-- Voices will be loaded dynamically -->
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="rateSelect" class="form-label">Speech Rate</label>
+                                    <select class="form-select" id="rateSelect">
+                                        <option value="0.5">Slow</option>
+                                        <option value="1" selected>Normal</option>
+                                        <option value="1.5">Fast</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="button" class="btn btn-primary" id="speakButton">
+                                    <i class="fas fa-play me-2"></i>Speak
+                                </button>
+                                <button type="button" class="btn btn-success" id="downloadButton" disabled>
+                                    <i class="fas fa-download me-2"></i>Download MP3
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary" id="clearButton">
+                                    <i class="fas fa-trash me-2"></i>Clear Text
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Recent Conversions -->
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Recent Conversions</h5>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Text Preview</th>
+                                        <th>Voice</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="conversionHistory">
+                                    <!-- History will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Multi-Tools</h5>
+                    <p>Free online tools for everyone</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-12 text-center">
+                    <p class="mb-0">&copy; 2024 Multi-Tools. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Initialize ads
+        (adsbygoogle = window.adsbygoogle || []).push({});
+
+        // Speech synthesis setup
+        let speech = new SpeechSynthesisUtterance();
+        let voices = [];
+        let audioContext;
+        let mediaStream;
+        let mediaRecorder;
+        let audioChunks = [];
+
+        // Load available voices
+        window.speechSynthesis.onvoiceschanged = function() {
+            voices = window.speechSynthesis.getVoices();
+            const voiceSelect = document.getElementById('voiceSelect');
+            
+            // Clear existing options
+            voiceSelect.innerHTML = '';
+            
+            // Add voice options
+            voices.forEach((voice, i) => {
+                const option = document.createElement('option');
+                option.value = i;
+                option.textContent = `${voice.name} (${voice.lang})`;
+                voiceSelect.appendChild(option);
+            });
+            
+            // Set default voice
+            speech.voice = voices[0];
+        };
+
+        // Initialize audio context
+        function initAudioContext() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Event listeners
+        document.getElementById('voiceSelect').addEventListener('change', function() {
+            speech.voice = voices[this.value];
+        });
+
+        document.getElementById('rateSelect').addEventListener('change', function() {
+            speech.rate = parseFloat(this.value);
+        });
+
+        document.getElementById('speakButton').addEventListener('click', async function() {
+            const text = document.getElementById('textInput').value;
+            if (!text) return;
+
+            // Stop any ongoing speech
+            window.speechSynthesis.cancel();
+
+            // Initialize audio context
+            initAudioContext();
+
+            // Set speech properties
+            speech.text = text;
+            speech.voice = voices[document.getElementById('voiceSelect').value];
+            speech.rate = parseFloat(document.getElementById('rateSelect').value);
+
+            try {
+                // Start recording
+                await startRecording();
+
+                // Speak the text
+                window.speechSynthesis.speak(speech);
+
+                // Wait for speech to complete
+                speech.onend = function() {
+                    stopRecording();
+                    document.getElementById('downloadButton').disabled = false;
+                };
+
+                // Add to history
+                addToHistory(text, speech.voice.name);
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error starting recording. Please check your microphone permissions.');
+            }
+        });
+
+        document.getElementById('downloadButton').addEventListener('click', function() {
+            if (audioChunks.length === 0) {
+                alert('No audio recorded. Please generate speech first.');
+                return;
+            }
+
+            // Create audio blob
+            const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+            const audioUrl = URL.createObjectURL(audioBlob);
+
+            // Create download link
+            const a = document.createElement('a');
+            a.href = audioUrl;
+            a.download = `speech_${new Date().getTime()}.wav`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(audioUrl);
+
+            // Reset audio chunks
+            audioChunks = [];
+            document.getElementById('downloadButton').disabled = true;
+        });
+
+        document.getElementById('clearButton').addEventListener('click', function() {
+            document.getElementById('textInput').value = '';
+            document.getElementById('downloadButton').disabled = true;
+            audioChunks = [];
+        });
+
+        // Recording functions
+        async function startRecording() {
+            try {
+                // Get user media
+                mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                
+                // Create media recorder
+                mediaRecorder = new MediaRecorder(mediaStream, {
+                    mimeType: 'audio/webm;codecs=opus'
+                });
+
+                // Reset audio chunks
+                audioChunks = [];
+
+                // Handle data available event
+                mediaRecorder.ondataavailable = function(event) {
+                    if (event.data.size > 0) {
+                        audioChunks.push(event.data);
+                    }
+                };
+
+                // Start recording
+                mediaRecorder.start();
+            } catch (error) {
+                console.error('Error accessing microphone:', error);
+                throw error;
+            }
+        }
+
+        function stopRecording() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+                mediaStream.getTracks().forEach(track => track.stop());
+            }
+        }
+
+        // History management
+        function addToHistory(text, voice) {
+            const historyTable = document.getElementById('conversionHistory');
+            const row = document.createElement('tr');
+            
+            // Truncate text for preview
+            const previewText = text.length > 50 ? text.substring(0, 50) + '...' : text;
+            
+            row.innerHTML = `
+                <td>${previewText}</td>
+                <td>${voice}</td>
+                <td>${new Date().toLocaleString()}</td>
+                <td>
+                    <button class="btn btn-sm btn-outline-primary" onclick="replayConversion('${text.replace(/'/g, "\\'")}', '${voice}')">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-success" onclick="downloadConversion('${text.replace(/'/g, "\\'")}', '${voice}')">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </td>
+            `;
+            
+            historyTable.insertBefore(row, historyTable.firstChild);
+            
+            // Limit history to 10 entries
+            while (historyTable.children.length > 10) {
+                historyTable.removeChild(historyTable.lastChild);
+            }
+        }
+
+        // Global functions for history actions
+        window.replayConversion = function(text, voice) {
+            document.getElementById('textInput').value = text;
+            const voiceIndex = voices.findIndex(v => v.name === voice);
+            if (voiceIndex !== -1) {
+                document.getElementById('voiceSelect').value = voiceIndex;
+            }
+            document.getElementById('speakButton').click();
+        };
+
+        window.downloadConversion = function(text, voice) {
+            document.getElementById('textInput').value = text;
+            const voiceIndex = voices.findIndex(v => v.name === voice);
+            if (voiceIndex !== -1) {
+                document.getElementById('voiceSelect').value = voiceIndex;
+            }
+            document.getElementById('speakButton').click();
+            setTimeout(() => {
+                document.getElementById('downloadButton').click();
+            }, 1000);
+        };
+    </script>
+</body>
+</html> 

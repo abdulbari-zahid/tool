@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excel to PDF Converter | Free Online Tool</title>
+  <meta name="description" content="Convert Excel (XLSX) files to PDF easily. No sign-up. Free online Excel to PDF converter tool." />
+  <meta name="keywords" content="Excel to PDF, XLSX to PDF, Convert Excel to PDF, Free Online Tool" />
+  <meta name="author" content="Abdul Bari" />
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXX');
+  </script>
+
+  <!-- Google AdSense -->
+  <script data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #f5f8fa;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+    }
+    .btn-primary {
+      width: 100%;
+      background: #3b82f6;
+      font-weight: 600;
+      border: none;
+    }
+    .btn-primary:hover {
+      background: #2563eb;
+    }
+    .hidden {
+      display: none;
+    }
+    .recent-conversions {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h3 class="text-center mb-4">Excel to PDF Converter</h3>
+
+    <label class="form-label">Select Excel File</label>
+    <input type="file" class="form-control" id="excelFile" accept=".xlsx" />
+
+    <label class="form-label mt-3">Page Orientation</label>
+    <select class="form-select" id="orientation">
+      <option value="portrait">Portrait</option>
+      <option value="landscape">Landscape</option>
+    </select>
+
+    <label class="form-label mt-3">Page Size</label>
+    <select class="form-select" id="pageSize">
+      <option value="a4">A4</option>
+      <option value="letter">Letter</option>
+    </select>
+
+    <button class="btn btn-primary mt-4" onclick="convertExcelToPDF()">
+      🔁 Convert to PDF
+    </button>
+
+    <button id="downloadBtn" class="btn btn-success mt-3 hidden">⬇️ Download PDF</button>
+
+    <!-- Ads -->
+    <div class="mt-4 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="1234567890"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="recent-conversions">
+      <h5 class="mt-5">Recent Conversions</h5>
+      <table class="table table-bordered mt-2">
+        <thead>
+          <tr>
+            <th>File Name</th>
+            <th>Pages</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>example.xlsx</td>
+            <td>1</td>
+            <td>Today</td>
+            <td><button class="btn btn-sm btn-outline-primary">Download</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    let pdfBlob = null;
+
+    async function convertExcelToPDF() {
+      const input = document.getElementById('excelFile');
+      const orientation = document.getElementById('orientation').value;
+      const pageSize = document.getElementById('pageSize').value;
+      const downloadBtn = document.getElementById('downloadBtn');
+
+      if (!input.files.length) {
+        alert("Please select an Excel file.");
+        return;
+      }
+
+      const file = input.files[0];
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, { type: 'array' });
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({
+          orientation: orientation,
+          unit: 'pt',
+          format: pageSize
+        });
+
+        const sheet = workbook.Sheets[workbook.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+
+        let y = 40;
+        rows.forEach(row => {
+          let line = row.join("   ");
+          pdf.text(line, 40, y);
+          y += 20;
+          if (y > pdf.internal.pageSize.height - 40) {
+            pdf.addPage();
+            y = 40;
+          }
+        });
+
+        pdfBlob = pdf.output("blob");
+        downloadBtn.classList.remove("hidden");
+        downloadBtn.onclick = function () {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(pdfBlob);
+          a.download = file.name.replace('.xlsx', '.pdf');
+          a.click();
+        };
+      };
+      reader.readAsArrayBuffer(file);
+    }
+  </script>
+</body>
+</html>

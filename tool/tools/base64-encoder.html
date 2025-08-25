@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base64 Encoder - Multi-Tools Website</title>
+    <meta name="description" content="Encode and decode Base64 strings online. Free, fast, and secure Base64 encoding tool with file support.">
+    <meta name="keywords" content="base64 encoder, base64 decoder, base64 converter, base64 online, base64 file">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header"></header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card tool-interface">
+                    <div class="card-body">
+                        <h1 class="text-center mb-4">Base64 Encoder</h1>
+                        <p class="text-center mb-4">Encode and decode Base64 strings</p>
+                        
+                        <!-- Ad Space -->
+                        <div class="ad-container text-center mb-4">
+                            <ins class="adsbygoogle"
+                                 style="display:block"
+                                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                                 data-ad-slot="XXXXXXXXXX"
+                                 data-ad-format="auto"
+                                 data-full-width-responsive="true"></ins>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="btn-group">
+                                    <button class="btn btn-primary" onclick="encode()">
+                                        <i class="fas fa-lock me-2"></i>Encode
+                                    </button>
+                                    <button class="btn btn-outline-primary" onclick="decode()">
+                                        <i class="fas fa-unlock me-2"></i>Decode
+                                    </button>
+                                </div>
+                                <div class="btn-group">
+                                    <button class="btn btn-outline-primary" onclick="copyToClipboard('input')">
+                                        <i class="fas fa-copy me-2"></i>Copy Input
+                                    </button>
+                                    <button class="btn btn-outline-primary" onclick="copyToClipboard('output')">
+                                        <i class="fas fa-copy me-2"></i>Copy Output
+                                    </button>
+                                    <button class="btn btn-outline-danger" onclick="clearAll()">
+                                        <i class="fas fa-trash me-2"></i>Clear
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="inputText" class="form-label">Input</label>
+                                <textarea id="inputText" class="form-control" rows="5" placeholder="Enter text to encode or Base64 to decode..."></textarea>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="outputText" class="form-label">Output</label>
+                                <textarea id="outputText" class="form-control" rows="5" readonly></textarea>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="upload-area p-5 text-center border rounded" id="dropArea">
+                                    <i class="fas fa-cloud-upload-alt fa-3x mb-3"></i>
+                                    <h5>Drag & Drop your file here</h5>
+                                    <p class="text-muted">or</p>
+                                    <input type="file" id="fileInput" class="d-none">
+                                    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                                        <i class="fas fa-folder-open me-2"></i>Choose File
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="stat-box p-3">
+                                    <h5>Input Size</h5>
+                                    <p id="inputSize">0 Bytes</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="stat-box p-3">
+                                    <h5>Output Size</h5>
+                                    <p id="outputSize">0 Bytes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer"></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load header and footer
+        fetch('../header.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('header').innerHTML = data);
+
+        fetch('../footer.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('footer').innerHTML = data);
+
+        const dropArea = document.getElementById('dropArea');
+        const fileInput = document.getElementById('fileInput');
+        const inputText = document.getElementById('inputText');
+        const outputText = document.getElementById('outputText');
+
+        // Prevent default drag behaviors
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, preventDefaults, false);
+            document.body.addEventListener(eventName, preventDefaults, false);
+        });
+
+        // Highlight drop area when item is dragged over it
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropArea.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, unhighlight, false);
+        });
+
+        // Handle dropped files
+        dropArea.addEventListener('drop', handleDrop, false);
+        fileInput.addEventListener('change', handleFiles, false);
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        function highlight(e) {
+            dropArea.classList.add('bg-light');
+        }
+
+        function unhighlight(e) {
+            dropArea.classList.remove('bg-light');
+        }
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles({ target: { files: files } });
+        }
+
+        function handleFiles(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64 = e.target.result.split(',')[1];
+                    inputText.value = base64;
+                    updateStats();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function encode() {
+            const input = inputText.value;
+            if (!input) return;
+
+            const encoded = btoa(unescape(encodeURIComponent(input)));
+            outputText.value = encoded;
+            updateStats();
+        }
+
+        function decode() {
+            const input = inputText.value;
+            if (!input) return;
+
+            try {
+                const decoded = decodeURIComponent(escape(atob(input)));
+                outputText.value = decoded;
+                updateStats();
+            } catch (error) {
+                outputText.value = 'Error: Invalid Base64 input';
+            }
+        }
+
+        function copyToClipboard(element) {
+            const text = element === 'input' ? inputText.value : outputText.value;
+            navigator.clipboard.writeText(text).then(() => {
+                const button = document.querySelector(`button[onclick="copyToClipboard('${element}')"]`);
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check me-2"></i>Copied!';
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                }, 2000);
+            });
+        }
+
+        function clearAll() {
+            inputText.value = '';
+            outputText.value = '';
+            fileInput.value = '';
+            updateStats();
+        }
+
+        function updateStats() {
+            document.getElementById('inputSize').textContent = formatFileSize(inputText.value.length);
+            document.getElementById('outputSize').textContent = formatFileSize(outputText.value.length);
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Initialize ads
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+</body>
+</html> 

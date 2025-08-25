@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Post Generator - Create Engaging Posts</title>
+    <meta name="description" content="Generate professional Instagram posts with our free online tool. Create engaging content with templates, hashtags, and formatting options for better social media presence.">
+    <meta name="keywords" content="instagram post generator, instagram content creator, social media tools, instagram templates, hashtag generator">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Multi-Tools</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#tools">All Tools</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="text-center mb-4">Instagram Post Generator</h1>
+                
+                <!-- Ad Space -->
+                <div class="ad-container text-center mb-4">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                         data-ad-slot="XXXXXXXXXX"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                </div>
+
+                <!-- Post Generator Form -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <form id="postForm">
+                            <div class="mb-3">
+                                <label for="postType" class="form-label">Post Type</label>
+                                <select class="form-select" id="postType">
+                                    <option value="photo">Photo Post</option>
+                                    <option value="carousel">Carousel Post</option>
+                                    <option value="reel">Reel</option>
+                                    <option value="story">Story</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="postImage" class="form-label">Upload Image/Video</label>
+                                <input type="file" class="form-control" id="postImage" accept="image/*,video/*">
+                                <div class="form-text">For carousel posts, you can upload multiple images</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="postCaption" class="form-label">Caption</label>
+                                <textarea class="form-control" id="postCaption" rows="3" placeholder="Write your caption here..."></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Formatting Options</label>
+                                <div class="btn-group" role="group">
+                                    <button type="button" class="btn btn-outline-secondary" data-format="bold"><i class="fas fa-bold"></i></button>
+                                    <button type="button" class="btn btn-outline-secondary" data-format="italic"><i class="fas fa-italic"></i></button>
+                                    <button type="button" class="btn btn-outline-secondary" data-format="emoji"><i class="far fa-smile"></i></button>
+                                    <button type="button" class="btn btn-outline-secondary" data-format="hashtag"><i class="fas fa-hashtag"></i></button>
+                                    <button type="button" class="btn btn-outline-secondary" data-format="mention"><i class="fas fa-at"></i></button>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="postTemplate" class="form-label">Post Template</label>
+                                <select class="form-select" id="postTemplate">
+                                    <option value="none">No Template</option>
+                                    <option value="promotion">Promotion</option>
+                                    <option value="announcement">Announcement</option>
+                                    <option value="question">Question</option>
+                                    <option value="quote">Quote</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="hashtags" class="form-label">Hashtags</label>
+                                <textarea class="form-control" id="hashtags" rows="2" placeholder="#hashtag1 #hashtag2"></textarea>
+                                <div class="form-text">Separate hashtags with spaces</div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">Generate Post</button>
+                                <button type="button" class="btn btn-outline-secondary" id="clearForm">Clear Form</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Preview Section -->
+                <div class="card">
+                    <div class="card-body">
+                        <h2 class="card-title h4 mb-3">Post Preview</h2>
+                        <div class="preview-container p-3 border rounded">
+                            <div class="preview-header d-flex align-items-center mb-3">
+                                <img src="https://via.placeholder.com/40" alt="Profile" class="rounded-circle me-2">
+                                <div>
+                                    <h6 class="mb-0">@YourUsername</h6>
+                                    <small class="text-muted">Just now</small>
+                                </div>
+                            </div>
+                            <div class="preview-image mb-3">
+                                <img src="https://via.placeholder.com/500x500" alt="Post Preview" class="img-fluid rounded">
+                            </div>
+                            <div id="previewContent" class="preview-content mb-2">
+                                <!-- Preview content will be inserted here -->
+                            </div>
+                            <div id="previewHashtags" class="preview-hashtags text-primary">
+                                <!-- Hashtags will be inserted here -->
+                            </div>
+                            <div class="preview-actions mt-3 d-flex justify-content-between">
+                                <div>
+                                    <i class="far fa-heart me-3"></i>
+                                    <i class="far fa-comment me-3"></i>
+                                    <i class="far fa-paper-plane"></i>
+                                </div>
+                                <div>
+                                    <i class="far fa-bookmark"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <button class="btn btn-outline-primary" id="copyPost">
+                                <i class="fas fa-copy me-2"></i>Copy Post
+                            </button>
+                            <button class="btn btn-outline-primary ms-2" id="downloadPost">
+                                <i class="fas fa-download me-2"></i>Download Image
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tips Section -->
+                <div class="alert alert-info mt-4">
+                    <h4 class="alert-heading">Tips for Better Instagram Posts</h4>
+                    <ul class="mb-0">
+                        <li>Use high-quality, visually appealing images</li>
+                        <li>Write engaging captions that tell a story</li>
+                        <li>Use relevant hashtags (5-10 per post)</li>
+                        <li>Include a call-to-action in your caption</li>
+                        <li>Post consistently and at optimal times</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Multi-Tools</h5>
+                    <p>Free online tools for everyone</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-12 text-center">
+                    <p class="mb-0">&copy; 2024 Multi-Tools. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Initialize ads
+        (adsbygoogle = window.adsbygoogle || []).push({});
+
+        // Formatting options
+        const formattingButtons = document.querySelectorAll('[data-format]');
+        const postCaption = document.getElementById('postCaption');
+        const previewContent = document.getElementById('previewContent');
+        const previewHashtags = document.getElementById('previewHashtags');
+
+        formattingButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const format = this.dataset.format;
+                switch(format) {
+                    case 'bold':
+                        insertText('**', '**');
+                        break;
+                    case 'italic':
+                        insertText('*', '*');
+                        break;
+                    case 'emoji':
+                        insertText('😊', '');
+                        break;
+                    case 'hashtag':
+                        insertText('#', '');
+                        break;
+                    case 'mention':
+                        insertText('@', '');
+                        break;
+                }
+            });
+        });
+
+        function insertText(start, end) {
+            const startPos = postCaption.selectionStart;
+            const endPos = postCaption.selectionEnd;
+            const text = postCaption.value;
+            const selectedText = text.substring(startPos, endPos);
+            
+            postCaption.value = text.substring(0, startPos) + start + selectedText + end + text.substring(endPos);
+            postCaption.focus();
+            postCaption.setSelectionRange(startPos + start.length, endPos + start.length);
+            updatePreview();
+        }
+
+        // Update preview
+        function updatePreview() {
+            let content = postCaption.value;
+            let hashtags = document.getElementById('hashtags').value;
+            
+            // Replace markdown with HTML
+            content = content
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/@(\w+)/g, '<span class="text-primary">@$1</span>');
+            
+            previewContent.innerHTML = content;
+            previewHashtags.textContent = hashtags;
+        }
+
+        // Template selection
+        document.getElementById('postTemplate').addEventListener('change', function() {
+            const template = this.value;
+            let content = '';
+            
+            switch(template) {
+                case 'promotion':
+                    content = "🎉 Special offer! Don't miss out on our limited-time deal...";
+                    break;
+                case 'announcement':
+                    content = "📢 Exciting news! We're thrilled to announce...";
+                    break;
+                case 'question':
+                    content = "❓ What's your favorite...? Let us know in the comments!";
+                    break;
+                case 'quote':
+                    content = "💭 \"Your quote here\"\n\n- Author";
+                    break;
+            }
+            
+            if (content) {
+                postCaption.value = content;
+                updatePreview();
+            }
+        });
+
+        // Image preview
+        document.getElementById('postImage').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.querySelector('.preview-image img').src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Copy post
+        document.getElementById('copyPost').addEventListener('click', function() {
+            const caption = postCaption.value;
+            const hashtags = document.getElementById('hashtags').value;
+            const textToCopy = caption + '\n\n' + hashtags;
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                this.querySelector('i').classList.remove('fa-copy');
+                this.querySelector('i').classList.add('fa-check');
+                setTimeout(() => {
+                    this.querySelector('i').classList.remove('fa-check');
+                    this.querySelector('i').classList.add('fa-copy');
+                }, 2000);
+            });
+        });
+
+        // Clear form
+        document.getElementById('clearForm').addEventListener('click', function() {
+            postCaption.value = '';
+            document.getElementById('postTemplate').value = 'none';
+            document.getElementById('postImage').value = '';
+            document.getElementById('hashtags').value = '';
+            document.querySelector('.preview-image img').src = 'https://via.placeholder.com/500x500';
+            updatePreview();
+        });
+
+        // Event listeners
+        postCaption.addEventListener('input', updatePreview);
+        document.getElementById('hashtags').addEventListener('input', updatePreview);
+
+        // Initialize preview
+        updatePreview();
+    </script>
+</body>
+</html> 

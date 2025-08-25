@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator | Calculator Tools</title>
+    <meta name="description" content="Free online scientific calculator with advanced mathematical functions">
+    <meta name="keywords" content="scientific calculator, advanced calculator, math calculator, trigonometry calculator">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .calculator {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .display {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: right;
+            font-size: 2em;
+            min-height: 60px;
+            word-wrap: break-word;
+        }
+        .btn-calc {
+            width: 100%;
+            height: 50px;
+            font-size: 1.2em;
+            margin: 3px 0;
+            border-radius: 10px;
+        }
+        .btn-calc.operator {
+            background: #007bff;
+            color: white;
+        }
+        .btn-calc.function {
+            background: #6c757d;
+            color: white;
+        }
+        .btn-calc.equals {
+            background: #28a745;
+            color: white;
+        }
+        .btn-calc.clear {
+            background: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="calculator">
+            <div class="display" id="display">0</div>
+            <div class="row">
+                <div class="col-3"><button class="btn btn-calc clear" onclick="clearDisplay()">C</button></div>
+                <div class="col-3"><button class="btn btn-calc function" onclick="appendToDisplay('(')">(</button></div>
+                <div class="col-3"><button class="btn btn-calc function" onclick="appendToDisplay(')')">)</button></div>
+                <div class="col-3"><button class="btn btn-calc operator" onclick="appendToDisplay('/')">/</button></div>
+            </div>
+            <div class="row">
+                <div class="col-3"><button class="btn btn-calc function" onclick="appendToDisplay('sin(')">sin</button></div>
+                <div class="col-3"><button class="btn btn-calc function" onclick="appendToDisplay('cos(')">cos</button></div>
+                <div class="col-3"><button class="btn btn-calc function" onclick="appendToDisplay('tan(')">tan</button></div>
+                <div class="col-3"><button class="btn btn-calc operator" onclick="appendToDisplay('*')">×</button></div>
+            </div>
+            <div class="row">
+                <div class="col-3"><button class="btn btn-calc function" onclick="appendToDisplay('log(')">log</button></div>
+                <div class="col-3"><button class="btn btn-calc function" onclick="appendToDisplay('ln(')">ln</button></div>
+                <div class="col-3"><button class="btn btn-calc function" onclick="appendToDisplay('sqrt(')">√</button></div>
+                <div class="col-3"><button class="btn btn-calc operator" onclick="appendToDisplay('-')">-</button></div>
+            </div>
+            <div class="row">
+                <div class="col-3"><button class="btn btn-calc" onclick="appendToDisplay('7')">7</button></div>
+                <div class="col-3"><button class="btn btn-calc" onclick="appendToDisplay('8')">8</button></div>
+                <div class="col-3"><button class="btn btn-calc" onclick="appendToDisplay('9')">9</button></div>
+                <div class="col-3"><button class="btn btn-calc operator" onclick="appendToDisplay('+')">+</button></div>
+            </div>
+            <div class="row">
+                <div class="col-3"><button class="btn btn-calc" onclick="appendToDisplay('4')">4</button></div>
+                <div class="col-3"><button class="btn btn-calc" onclick="appendToDisplay('5')">5</button></div>
+                <div class="col-3"><button class="btn btn-calc" onclick="appendToDisplay('6')">6</button></div>
+                <div class="col-3"><button class="btn btn-calc function" onclick="appendToDisplay('^')">^</button></div>
+            </div>
+            <div class="row">
+                <div class="col-3"><button class="btn btn-calc" onclick="appendToDisplay('1')">1</button></div>
+                <div class="col-3"><button class="btn btn-calc" onclick="appendToDisplay('2')">2</button></div>
+                <div class="col-3"><button class="btn btn-calc" onclick="appendToDisplay('3')">3</button></div>
+                <div class="col-3"><button class="btn btn-calc function" onclick="appendToDisplay('pi')">π</button></div>
+            </div>
+            <div class="row">
+                <div class="col-6"><button class="btn btn-calc" onclick="appendToDisplay('0')">0</button></div>
+                <div class="col-3"><button class="btn btn-calc" onclick="appendToDisplay('.')">.</button></div>
+                <div class="col-3"><button class="btn btn-calc equals" onclick="calculate()">=</button></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let display = document.getElementById('display');
+        let currentInput = '0';
+
+        function appendToDisplay(value) {
+            if (currentInput === '0' && value !== '.') {
+                currentInput = value;
+            } else {
+                currentInput += value;
+            }
+            display.textContent = currentInput;
+        }
+
+        function clearDisplay() {
+            currentInput = '0';
+            display.textContent = currentInput;
+        }
+
+        function calculate() {
+            try {
+                // Replace mathematical functions with JavaScript equivalents
+                let expression = currentInput
+                    .replace(/sin\(/g, 'Math.sin(')
+                    .replace(/cos\(/g, 'Math.cos(')
+                    .replace(/tan\(/g, 'Math.tan(')
+                    .replace(/log\(/g, 'Math.log10(')
+                    .replace(/ln\(/g, 'Math.log(')
+                    .replace(/sqrt\(/g, 'Math.sqrt(')
+                    .replace(/pi/g, 'Math.PI')
+                    .replace(/\^/g, '**');
+
+                currentInput = eval(expression).toString();
+                display.textContent = currentInput;
+            } catch (error) {
+                display.textContent = 'Error';
+                currentInput = '0';
+            }
+        }
+    </script>
+</body>
+</html> 

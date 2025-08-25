@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percentage Calculator | Math Tools</title>
+    <meta name="description" content="Calculate percentages, percentage increase/decrease, and percentage of a number">
+    <meta name="keywords" content="percentage calculator, percent calculator, math calculator">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .calculator {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .result-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .result-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #007bff;
+        }
+        .calculation-type {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="calculator">
+            <h2 class="text-center mb-4">Percentage Calculator</h2>
+            <form id="percentageForm">
+                <div class="mb-3 calculation-type">
+                    <label class="form-label">Calculation Type</label>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="calcType" id="type1" value="percentage" checked>
+                        <label class="form-check-label" for="type1">
+                            What is X% of Y?
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="calcType" id="type2" value="percentageOf">
+                        <label class="form-check-label" for="type2">
+                            X is what percent of Y?
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="calcType" id="type3" value="increase">
+                        <label class="form-check-label" for="type3">
+                            What is the percentage increase/decrease?
+                        </label>
+                    </div>
+                </div>
+                
+                <div id="inputFields">
+                    <div class="mb-3">
+                        <label for="value1" class="form-label">Value 1</label>
+                        <input type="number" class="form-control" id="value1" required step="0.01">
+                    </div>
+                    <div class="mb-3">
+                        <label for="value2" class="form-label">Value 2</label>
+                        <input type="number" class="form-control" id="value2" required step="0.01">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-100">Calculate</button>
+            </form>
+            
+            <div class="result-box" id="resultBox" style="display: none;">
+                <h3>Result</h3>
+                <div class="result-value" id="resultValue"></div>
+                <div id="resultExplanation"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateInputLabels() {
+            const calcType = document.querySelector('input[name="calcType"]:checked').value;
+            const value1Label = document.querySelector('label[for="value1"]');
+            const value2Label = document.querySelector('label[for="value2"]');
+            
+            switch(calcType) {
+                case 'percentage':
+                    value1Label.textContent = 'Percentage (%)';
+                    value2Label.textContent = 'Number';
+                    break;
+                case 'percentageOf':
+                    value1Label.textContent = 'Number';
+                    value2Label.textContent = 'Total';
+                    break;
+                case 'increase':
+                    value1Label.textContent = 'Initial Value';
+                    value2Label.textContent = 'Final Value';
+                    break;
+            }
+        }
+
+        document.querySelectorAll('input[name="calcType"]').forEach(radio => {
+            radio.addEventListener('change', updateInputLabels);
+        });
+
+        updateInputLabels();
+
+        document.getElementById('percentageForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const calcType = document.querySelector('input[name="calcType"]:checked').value;
+            const value1 = parseFloat(document.getElementById('value1').value);
+            const value2 = parseFloat(document.getElementById('value2').value);
+            
+            let result, explanation;
+            
+            switch(calcType) {
+                case 'percentage':
+                    result = (value1 / 100) * value2;
+                    explanation = `${value1}% of ${value2} is ${result.toFixed(2)}`;
+                    break;
+                case 'percentageOf':
+                    result = (value1 / value2) * 100;
+                    explanation = `${value1} is ${result.toFixed(2)}% of ${value2}`;
+                    break;
+                case 'increase':
+                    result = ((value2 - value1) / value1) * 100;
+                    explanation = `The change from ${value1} to ${value2} is ${result.toFixed(2)}% ${result >= 0 ? 'increase' : 'decrease'}`;
+                    break;
+            }
+            
+            document.getElementById('resultValue').textContent = result.toFixed(2) + (calcType === 'percentageOf' || calcType === 'increase' ? '%' : '');
+            document.getElementById('resultExplanation').textContent = explanation;
+            document.getElementById('resultBox').style.display = 'block';
+        });
+    </script>
+</body>
+</html> 

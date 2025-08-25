@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Resizer - Multi-Tools Hub</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header will be dynamically loaded here -->
+    <div id="header-container"></div>
+
+    <main class="container my-4">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h1 class="card-title text-center mb-4">Image Resizer</h1>
+                        
+                        <!-- Tool Description -->
+                        <p class="text-muted text-center mb-4">
+                            Resize your images to any dimension while maintaining aspect ratio or setting custom dimensions.
+                        </p>
+
+                        <!-- Tool Interface -->
+                        <div class="tool-interface">
+                            <!-- Image Upload Area -->
+                            <div class="mb-4">
+                                <div class="upload-area p-4 border rounded text-center" id="dropZone">
+                                    <i class="fas fa-cloud-upload-alt fa-3x mb-3 text-primary"></i>
+                                    <h5>Drag & Drop your image here</h5>
+                                    <p class="text-muted">or</p>
+                                    <input type="file" id="fileInput" class="d-none" accept="image/*">
+                                    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                                        <i class="fas fa-folder-open me-2"></i>Choose File
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Image Preview -->
+                            <div class="preview-area mb-4 d-none" id="previewArea">
+                                <h5 class="mb-3">Preview</h5>
+                                <div class="border rounded p-3 text-center">
+                                    <img id="imagePreview" class="img-fluid" style="max-height: 300px;">
+                                </div>
+                            </div>
+
+                            <!-- Resize Options -->
+                            <div class="resize-options mb-4">
+                                <h5>Resize Options</h5>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="resizeMode" id="maintainAspect" value="aspect" checked>
+                                            <label class="form-check-label" for="maintainAspect">
+                                                Maintain Aspect Ratio
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="resizeMode" id="customSize" value="custom">
+                                            <label class="form-check-label" for="customSize">
+                                                Custom Dimensions
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Dimension Inputs -->
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="widthInput" class="form-label">Width (px)</label>
+                                        <input type="number" class="form-control" id="widthInput" min="1" value="800">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="heightInput" class="form-label">Height (px)</label>
+                                        <input type="number" class="form-control" id="heightInput" min="1" value="600">
+                                    </div>
+                                </div>
+
+                                <!-- Preset Sizes -->
+                                <div class="preset-sizes mb-3">
+                                    <label class="form-label">Quick Presets</label>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <button class="btn btn-outline-secondary btn-sm" data-width="1920" data-height="1080">1920x1080</button>
+                                        <button class="btn btn-outline-secondary btn-sm" data-width="1280" data-height="720">1280x720</button>
+                                        <button class="btn btn-outline-secondary btn-sm" data-width="800" data-height="600">800x600</button>
+                                        <button class="btn btn-outline-secondary btn-sm" data-width="640" data-height="480">640x480</button>
+                                        <button class="btn btn-outline-secondary btn-sm" data-width="320" data-height="240">320x240</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Conversion Options -->
+                            <div class="conversion-options mb-4">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <button id="resizeBtn" class="btn btn-primary w-100" disabled>
+                                            <i class="fas fa-expand me-2"></i>Resize Image
+                                        </button>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <button id="clearBtn" class="btn btn-outline-danger w-100">
+                                            <i class="fas fa-trash me-2"></i>Clear
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Download Area -->
+                            <div class="download-area mb-4 d-none" id="downloadArea">
+                                <div class="alert alert-success">
+                                    <h5 class="alert-heading">Resize Complete!</h5>
+                                    <p>Your image has been resized successfully.</p>
+                                    <hr>
+                                    <button id="downloadBtn" class="btn btn-success">
+                                        <i class="fas fa-download me-2"></i>Download Image
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Statistics -->
+                            <div class="statistics mb-4">
+                                <div class="row text-center">
+                                    <div class="col-md-4">
+                                        <div class="stat-box p-3 border rounded">
+                                            <h5>Original Size</h5>
+                                            <p id="originalSize" class="mb-0">0 KB</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="stat-box p-3 border rounded">
+                                            <h5>Original Dimensions</h5>
+                                            <p id="originalDimensions" class="mb-0">-</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="stat-box p-3 border rounded">
+                                            <h5>New Dimensions</h5>
+                                            <p id="newDimensions" class="mb-0">-</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ad Section -->
+                <div class="ad-container mt-4">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                         data-ad-slot="XXXXXXXXXX"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer will be dynamically loaded here -->
+    <div id="footer-container"></div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../assets/js/header.js"></script>
+    <script src="../assets/js/footer.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropZone = document.getElementById('dropZone');
+            const fileInput = document.getElementById('fileInput');
+            const previewArea = document.getElementById('previewArea');
+            const imagePreview = document.getElementById('imagePreview');
+            const resizeBtn = document.getElementById('resizeBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const downloadArea = document.getElementById('downloadArea');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const widthInput = document.getElementById('widthInput');
+            const heightInput = document.getElementById('heightInput');
+            const maintainAspect = document.getElementById('maintainAspect');
+            const originalSize = document.getElementById('originalSize');
+            const originalDimensions = document.getElementById('originalDimensions');
+            const newDimensions = document.getElementById('newDimensions');
+            const presetButtons = document.querySelectorAll('.preset-sizes .btn');
+
+            let currentFile = null;
+            let originalWidth = 0;
+            let originalHeight = 0;
+
+            // Handle preset size buttons
+            presetButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    widthInput.value = this.dataset.width;
+                    heightInput.value = this.dataset.height;
+                });
+            });
+
+            // Handle aspect ratio maintenance
+            maintainAspect.addEventListener('change', function() {
+                if (this.checked) {
+                    heightInput.disabled = true;
+                    updateHeight();
+                } else {
+                    heightInput.disabled = false;
+                }
+            });
+
+            // Update height based on width to maintain aspect ratio
+            widthInput.addEventListener('input', function() {
+                if (maintainAspect.checked) {
+                    updateHeight();
+                }
+            });
+
+            function updateHeight() {
+                if (originalWidth && originalHeight) {
+                    const ratio = originalHeight / originalWidth;
+                    heightInput.value = Math.round(widthInput.value * ratio);
+                }
+            }
+
+            // Prevent default drag behaviors
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, preventDefaults, false);
+                document.body.addEventListener(eventName, preventDefaults, false);
+            });
+
+            // Highlight drop zone when item is dragged over it
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, highlight, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, unhighlight, false);
+            });
+
+            // Handle dropped files
+            dropZone.addEventListener('drop', handleDrop, false);
+            fileInput.addEventListener('change', handleFiles, false);
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            function highlight(e) {
+                dropZone.classList.add('border-primary');
+            }
+
+            function unhighlight(e) {
+                dropZone.classList.remove('border-primary');
+            }
+
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                handleFiles({ target: { files: files } });
+            }
+
+            function handleFiles(e) {
+                const file = e.target.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    currentFile = file;
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        imagePreview.src = e.target.result;
+                        previewArea.classList.remove('d-none');
+                        resizeBtn.disabled = false;
+                        
+                        // Update statistics
+                        originalSize.textContent = formatFileSize(file.size);
+                        
+                        // Get image dimensions
+                        const img = new Image();
+                        img.onload = function() {
+                            originalWidth = this.width;
+                            originalHeight = this.height;
+                            originalDimensions.textContent = `${originalWidth} x ${originalHeight} px`;
+                            
+                            // Set initial dimensions
+                            widthInput.value = originalWidth;
+                            heightInput.value = originalHeight;
+                            
+                            // Update new dimensions
+                            newDimensions.textContent = `${widthInput.value} x ${heightInput.value} px`;
+                        };
+                        img.src = e.target.result;
+                    };
+                    
+                    reader.readAsDataURL(file);
+                } else {
+                    alert('Please select a valid image file.');
+                }
+            }
+
+            function formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+
+            // Resize button click handler
+            resizeBtn.addEventListener('click', function() {
+                if (currentFile) {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    const img = new Image();
+                    
+                    img.onload = function() {
+                        const newWidth = parseInt(widthInput.value);
+                        const newHeight = parseInt(heightInput.value);
+                        
+                        canvas.width = newWidth;
+                        canvas.height = newHeight;
+                        
+                        // Use high-quality image scaling
+                        ctx.imageSmoothingEnabled = true;
+                        ctx.imageSmoothingQuality = 'high';
+                        ctx.drawImage(img, 0, 0, newWidth, newHeight);
+                        
+                        // Create download link
+                        downloadBtn.onclick = function() {
+                            const link = document.createElement('a');
+                            link.download = currentFile.name.replace(/\.[^/.]+$/, '') + '_resized.jpg';
+                            link.href = canvas.toDataURL('image/jpeg', 0.9);
+                            link.click();
+                        };
+                        
+                        downloadArea.classList.remove('d-none');
+                        newDimensions.textContent = `${newWidth} x ${newHeight} px`;
+                    };
+                    
+                    img.src = URL.createObjectURL(currentFile);
+                }
+            });
+
+            // Clear button click handler
+            clearBtn.addEventListener('click', function() {
+                currentFile = null;
+                fileInput.value = '';
+                previewArea.classList.add('d-none');
+                downloadArea.classList.add('d-none');
+                resizeBtn.disabled = true;
+                originalSize.textContent = '0 KB';
+                originalDimensions.textContent = '-';
+                newDimensions.textContent = '-';
+                originalWidth = 0;
+                originalHeight = 0;
+            });
+        });
+    </script>
+</body>
+</html> 

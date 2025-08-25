@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Watermark - Multi-Tools Website</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header"></header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card tool-interface">
+                    <div class="card-body">
+                        <h1 class="text-center mb-4">Image Watermark</h1>
+                        <p class="text-center mb-4">Add watermarks to your images</p>
+                        
+                        <!-- Ad Space -->
+                        <div class="ad-container text-center mb-4">
+                            <ins class="adsbygoogle"
+                                 style="display:block"
+                                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                                 data-ad-slot="XXXXXXXXXX"
+                                 data-ad-format="auto"
+                                 data-full-width-responsive="true"></ins>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="upload-area p-5 text-center border rounded" id="dropArea">
+                                <i class="fas fa-cloud-upload-alt fa-3x mb-3"></i>
+                                <h5>Drag & Drop your image here</h5>
+                                <p class="text-muted">or</p>
+                                <input type="file" id="fileInput" accept="image/*" class="d-none">
+                                <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                                    <i class="fas fa-folder-open me-2"></i>Choose File
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="watermarkText" class="form-label">Watermark Text</label>
+                                    <input type="text" class="form-control" id="watermarkText" placeholder="Enter watermark text">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="watermarkPosition" class="form-label">Position</label>
+                                    <select class="form-select" id="watermarkPosition">
+                                        <option value="top-left">Top Left</option>
+                                        <option value="top-right">Top Right</option>
+                                        <option value="bottom-left">Bottom Left</option>
+                                        <option value="bottom-right" selected>Bottom Right</option>
+                                        <option value="center">Center</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="watermarkColor" class="form-label">Color</label>
+                                    <input type="color" class="form-control form-control-color" id="watermarkColor" value="#ffffff">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="watermarkOpacity" class="form-label">Opacity</label>
+                                    <input type="range" class="form-range" id="watermarkOpacity" min="0" max="100" value="50">
+                                    <div class="d-flex justify-content-between">
+                                        <span>0%</span>
+                                        <span id="opacityValue">50%</span>
+                                        <span>100%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="watermarkSize" class="form-label">Size</label>
+                                    <input type="range" class="form-range" id="watermarkSize" min="10" max="100" value="30">
+                                    <div class="d-flex justify-content-between">
+                                        <span>10%</span>
+                                        <span id="sizeValue">30%</span>
+                                        <span>100%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="outputFormat" class="form-label">Output Format</label>
+                                    <select class="form-select" id="outputFormat">
+                                        <option value="jpeg">JPEG</option>
+                                        <option value="png">PNG</option>
+                                        <option value="webp">WebP</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="stat-box p-3">
+                                    <h5>Original Size</h5>
+                                    <p id="originalSize">0 KB</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="stat-box p-3">
+                                    <h5>Watermarked Size</h5>
+                                    <p id="watermarkedSize">0 KB</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="preview-area mb-4 text-center">
+                            <img id="previewImage" class="img-fluid rounded" style="max-height: 300px; display: none;">
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-primary" onclick="addWatermark()" id="watermarkBtn" disabled>
+                                <i class="fas fa-stamp me-2"></i>Add Watermark
+                            </button>
+                            <button class="btn btn-outline-primary" onclick="downloadImage()" id="downloadBtn" disabled>
+                                <i class="fas fa-download me-2"></i>Download
+                            </button>
+                            <button class="btn btn-outline-danger" onclick="clearImage()">
+                                <i class="fas fa-trash me-2"></i>Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer"></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load header and footer
+        fetch('../header.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('header').innerHTML = data);
+
+        fetch('../footer.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('footer').innerHTML = data);
+
+        const dropArea = document.getElementById('dropArea');
+        const fileInput = document.getElementById('fileInput');
+        const previewImage = document.getElementById('previewImage');
+        const watermarkBtn = document.getElementById('watermarkBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const watermarkOpacity = document.getElementById('watermarkOpacity');
+        const opacityValue = document.getElementById('opacityValue');
+        const watermarkSize = document.getElementById('watermarkSize');
+        const sizeValue = document.getElementById('sizeValue');
+        let originalImage = null;
+        let canvas = null;
+
+        // Prevent default drag behaviors
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, preventDefaults, false);
+            document.body.addEventListener(eventName, preventDefaults, false);
+        });
+
+        // Highlight drop area when item is dragged over it
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropArea.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, unhighlight, false);
+        });
+
+        // Handle dropped files
+        dropArea.addEventListener('drop', handleDrop, false);
+        fileInput.addEventListener('change', handleFiles, false);
+        watermarkOpacity.addEventListener('input', updateOpacityValue);
+        watermarkSize.addEventListener('input', updateSizeValue);
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        function highlight(e) {
+            dropArea.classList.add('bg-light');
+        }
+
+        function unhighlight(e) {
+            dropArea.classList.remove('bg-light');
+        }
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles({ target: { files: files } });
+        }
+
+        function handleFiles(e) {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                originalImage = file;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImage.src = e.target.result;
+                    previewImage.style.display = 'block';
+                    document.getElementById('originalSize').textContent = formatFileSize(file.size);
+                    watermarkBtn.disabled = false;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function updateOpacityValue() {
+            opacityValue.textContent = watermarkOpacity.value + '%';
+        }
+
+        function updateSizeValue() {
+            sizeValue.textContent = watermarkSize.value + '%';
+        }
+
+        function addWatermark() {
+            if (!originalImage) return;
+
+            const text = document.getElementById('watermarkText').value;
+            const position = document.getElementById('watermarkPosition').value;
+            const color = document.getElementById('watermarkColor').value;
+            const opacity = parseInt(watermarkOpacity.value) / 100;
+            const size = parseInt(watermarkSize.value) / 100;
+            const format = document.getElementById('outputFormat').value;
+            const img = new Image();
+
+            img.onload = function() {
+                canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+
+                canvas.width = img.width;
+                canvas.height = img.height;
+
+                // Draw the original image
+                ctx.drawImage(img, 0, 0);
+
+                // Set watermark properties
+                ctx.font = `${Math.floor(img.width * 0.05 * size)}px Arial`;
+                ctx.fillStyle = color;
+                ctx.globalAlpha = opacity;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                // Calculate position
+                let x, y;
+                switch (position) {
+                    case 'top-left':
+                        x = img.width * 0.1;
+                        y = img.height * 0.1;
+                        break;
+                    case 'top-right':
+                        x = img.width * 0.9;
+                        y = img.height * 0.1;
+                        break;
+                    case 'bottom-left':
+                        x = img.width * 0.1;
+                        y = img.height * 0.9;
+                        break;
+                    case 'bottom-right':
+                        x = img.width * 0.9;
+                        y = img.height * 0.9;
+                        break;
+                    case 'center':
+                        x = img.width / 2;
+                        y = img.height / 2;
+                        break;
+                }
+
+                // Draw watermark
+                ctx.fillText(text, x, y);
+
+                previewImage.src = canvas.toDataURL(`image/${format}`);
+                const blob = dataURLtoBlob(previewImage.src);
+                document.getElementById('watermarkedSize').textContent = formatFileSize(blob.size);
+                
+                downloadBtn.disabled = false;
+                downloadBtn.onclick = function() {
+                    downloadBlob(blob, `watermarked.${format}`);
+                };
+            };
+
+            img.src = URL.createObjectURL(originalImage);
+        }
+
+        function dataURLtoBlob(dataurl) {
+            const arr = dataurl.split(',');
+            const mime = arr[0].match(/:(.*?);/)[1];
+            const bstr = atob(arr[1]);
+            let n = bstr.length;
+            const u8arr = new Uint8Array(n);
+            while (n--) {
+                u8arr[n] = bstr.charCodeAt(n);
+            }
+            return new Blob([u8arr], { type: mime });
+        }
+
+        function downloadBlob(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function clearImage() {
+            originalImage = null;
+            previewImage.src = '';
+            previewImage.style.display = 'none';
+            fileInput.value = '';
+            watermarkBtn.disabled = true;
+            downloadBtn.disabled = true;
+            document.getElementById('watermarkText').value = '';
+            watermarkOpacity.value = 50;
+            opacityValue.textContent = '50%';
+            watermarkSize.value = 30;
+            sizeValue.textContent = '30%';
+            document.getElementById('originalSize').textContent = '0 KB';
+            document.getElementById('watermarkedSize').textContent = '0 KB';
+        }
+
+        // Initialize ads
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+</body>
+</html> 

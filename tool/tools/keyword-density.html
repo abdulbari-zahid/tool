@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyword Density Analyzer - Multi-Tools Website</title>
+    <meta name="description" content="Analyze keyword density in your text. Free, fast, and secure keyword density analyzer with detailed statistics.">
+    <meta name="keywords" content="keyword density analyzer, keyword density checker, seo keyword density, keyword analysis, keyword tool">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/monokai.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header"></header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card tool-interface">
+                    <div class="card-body">
+                        <h1 class="text-center mb-4">Keyword Density Analyzer</h1>
+                        <p class="text-center mb-4">Analyze keyword density in your text</p>
+                        
+                        <!-- Ad Space -->
+                        <div class="ad-container text-center mb-4">
+                            <ins class="adsbygoogle"
+                                 style="display:block"
+                                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                                 data-ad-slot="XXXXXXXXXX"
+                                 data-ad-format="auto"
+                                 data-full-width-responsive="true"></ins>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="ignoreCommonWords" checked>
+                                    <label class="form-check-label" for="ignoreCommonWords">Ignore common words</label>
+                                </div>
+                                <div class="btn-group">
+                                    <button class="btn btn-outline-primary" onclick="analyzeText()">
+                                        <i class="fas fa-chart-bar me-2"></i>Analyze
+                                    </button>
+                                    <button class="btn btn-outline-primary" onclick="clearInput()">
+                                        <i class="fas fa-trash me-2"></i>Clear
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="editor-container">
+                                <textarea id="textInput" class="form-control" rows="10" placeholder="Paste your text here..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <div class="stat-box p-3">
+                                    <h5>Total Words</h5>
+                                    <p id="totalWords">0</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="stat-box p-3">
+                                    <h5>Unique Words</h5>
+                                    <p id="uniqueWords">0</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="stat-box p-3">
+                                    <h5>Characters</h5>
+                                    <p id="totalChars">0</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Keyword Density</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Keyword</th>
+                                                <th>Count</th>
+                                                <th>Density</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="keywordTable">
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info" role="alert">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Tip:</strong> For optimal SEO, aim for a keyword density between 1-3%. Higher densities may be considered keyword stuffing.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer"></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load header and footer
+        fetch('../header.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('header').innerHTML = data);
+
+        fetch('../footer.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('footer').innerHTML = data);
+
+        // Common words to ignore
+        const commonWords = [
+            'the', 'be', 'to', 'of', 'and', 'a', 'in', 'that', 'have', 'i',
+            'it', 'for', 'not', 'on', 'with', 'he', 'as', 'you', 'do', 'at',
+            'this', 'but', 'his', 'by', 'from', 'they', 'we', 'say', 'her', 'she',
+            'or', 'an', 'will', 'my', 'one', 'all', 'would', 'there', 'their', 'what'
+        ];
+
+        function analyzeText() {
+            const text = document.getElementById('textInput').value.toLowerCase();
+            const ignoreCommon = document.getElementById('ignoreCommonWords').checked;
+
+            // Count total words and characters
+            const words = text.match(/\b\w+\b/g) || [];
+            const totalWords = words.length;
+            const totalChars = text.length;
+            const uniqueWords = new Set(words).size;
+
+            document.getElementById('totalWords').textContent = totalWords;
+            document.getElementById('uniqueWords').textContent = uniqueWords;
+            document.getElementById('totalChars').textContent = totalChars;
+
+            // Count word frequency
+            const wordCount = {};
+            words.forEach(word => {
+                if (!ignoreCommon || !commonWords.includes(word)) {
+                    wordCount[word] = (wordCount[word] || 0) + 1;
+                }
+            });
+
+            // Sort by frequency
+            const sortedWords = Object.entries(wordCount)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 20); // Show top 20 keywords
+
+            // Update table
+            const tableBody = document.getElementById('keywordTable');
+            tableBody.innerHTML = '';
+
+            sortedWords.forEach(([word, count]) => {
+                const density = ((count / totalWords) * 100).toFixed(2);
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${word}</td>
+                    <td>${count}</td>
+                    <td>${density}%</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function clearInput() {
+            document.getElementById('textInput').value = '';
+            document.getElementById('totalWords').textContent = '0';
+            document.getElementById('uniqueWords').textContent = '0';
+            document.getElementById('totalChars').textContent = '0';
+            document.getElementById('keywordTable').innerHTML = '';
+        }
+
+        // Initialize ads
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+</body>
+</html> 

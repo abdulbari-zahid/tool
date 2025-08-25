@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binary to Text Converter - Multi-Tools Hub</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header will be dynamically loaded here -->
+    <div id="header-container"></div>
+
+    <main class="container my-4">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h1 class="card-title text-center mb-4">Binary to Text Converter</h1>
+                        
+                        <!-- Tool Description -->
+                        <p class="text-muted text-center mb-4">
+                            Convert binary code to text instantly. Enter binary numbers (8-bit) separated by spaces and get the text representation.
+                        </p>
+
+                        <!-- Tool Interface -->
+                        <div class="tool-interface">
+                            <!-- Binary Input Area -->
+                            <div class="mb-4">
+                                <label for="binaryInput" class="form-label">Enter Binary</label>
+                                <textarea id="binaryInput" class="form-control" rows="5" 
+                                    placeholder="Enter binary numbers (e.g., 01001000 01100101 01101100 01101100 01101111)"></textarea>
+                            </div>
+
+                            <!-- Conversion Options -->
+                            <div class="conversion-options mb-4">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <button id="convertBtn" class="btn btn-primary w-100">
+                                            <i class="fas fa-exchange-alt me-2"></i>Convert to Text
+                                        </button>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <button id="clearBtn" class="btn btn-outline-danger w-100">
+                                            <i class="fas fa-trash me-2"></i>Clear
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Result Area -->
+                            <div class="result-area mb-4">
+                                <label for="textOutput" class="form-label">Text Output</label>
+                                <div class="position-relative">
+                                    <textarea id="textOutput" class="form-control" rows="5" readonly></textarea>
+                                    <button id="copyBtn" class="btn btn-sm btn-outline-secondary position-absolute top-0 end-0 m-2">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Statistics -->
+                            <div class="statistics mb-4">
+                                <div class="row text-center">
+                                    <div class="col-md-4">
+                                        <div class="stat-box p-3 border rounded">
+                                            <h5>Binary Groups</h5>
+                                            <p id="binaryGroups" class="mb-0">0</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="stat-box p-3 border rounded">
+                                            <h5>Characters</h5>
+                                            <p id="charCount" class="mb-0">0</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="stat-box p-3 border rounded">
+                                            <h5>Bytes</h5>
+                                            <p id="byteCount" class="mb-0">0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ad Section -->
+                <div class="ad-container mt-4">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                         data-ad-slot="XXXXXXXXXX"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer will be dynamically loaded here -->
+    <div id="footer-container"></div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../assets/js/header.js"></script>
+    <script src="../assets/js/footer.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const binaryInput = document.getElementById('binaryInput');
+            const textOutput = document.getElementById('textOutput');
+            const convertBtn = document.getElementById('convertBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const binaryGroups = document.getElementById('binaryGroups');
+            const charCount = document.getElementById('charCount');
+            const byteCount = document.getElementById('byteCount');
+
+            // Function to convert binary to text
+            function binaryToText(binary) {
+                // Split binary string into 8-bit groups
+                const binaryArray = binary.trim().split(/\s+/);
+                let text = '';
+                
+                for (let i = 0; i < binaryArray.length; i++) {
+                    const binaryGroup = binaryArray[i];
+                    if (binaryGroup.length === 8 && /^[01]+$/.test(binaryGroup)) {
+                        const decimal = parseInt(binaryGroup, 2);
+                        text += String.fromCharCode(decimal);
+                    }
+                }
+                
+                return text;
+            }
+
+            // Function to update statistics
+            function updateStats(binary) {
+                const binaryArray = binary.trim().split(/\s+/);
+                const validGroups = binaryArray.filter(group => group.length === 8 && /^[01]+$/.test(group));
+                
+                binaryGroups.textContent = validGroups.length;
+                charCount.textContent = validGroups.length;
+                byteCount.textContent = validGroups.length;
+            }
+
+            // Convert button click handler
+            convertBtn.addEventListener('click', function() {
+                const binary = binaryInput.value;
+                const text = binaryToText(binary);
+                textOutput.value = text;
+                updateStats(binary);
+            });
+
+            // Clear button click handler
+            clearBtn.addEventListener('click', function() {
+                binaryInput.value = '';
+                textOutput.value = '';
+                binaryGroups.textContent = '0';
+                charCount.textContent = '0';
+                byteCount.textContent = '0';
+            });
+
+            // Copy button click handler
+            copyBtn.addEventListener('click', function() {
+                textOutput.select();
+                document.execCommand('copy');
+                
+                // Show feedback
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                }, 2000);
+            });
+
+            // Auto-convert on input
+            binaryInput.addEventListener('input', function() {
+                const binary = this.value;
+                const text = binaryToText(binary);
+                textOutput.value = text;
+                updateStats(binary);
+            });
+        });
+    </script>
+</body>
+</html> 

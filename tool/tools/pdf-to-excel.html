@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF to Excel Converter | Free Online Tool</title>
+  <meta name="description" content="Convert PDF to Excel formats like XLSX, XLS, and CSV using our free browser-based tool. No sign-up, fast, and secure!" />
+  <meta name="keywords" content="PDF to Excel, PDF to XLSX, Convert PDF to CSV, Free PDF Converter, Online PDF to Excel Tool" />
+  <meta name="author" content="Abdul Bari" />
+  <meta property="og:title" content="PDF to Excel Converter Tool" />
+  <meta property="og:description" content="Quickly convert your PDF files into Excel formats online. 100% free tool!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yourwebsite.com/pdf-to-excel" />
+  <meta property="og:image" content="https://yourwebsite.com/images/pdf-excel-thumbnail.png" />
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXX');
+  </script>
+
+  <!-- Google AdSense -->
+  <script data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f2f6fb;
+      padding: 30px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.08);
+    }
+    h2 {
+      text-align: center;
+      color: #0056b3;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin: 15px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .ads {
+      margin: 20px 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>PDF to Excel Converter</h2>
+
+    <label for="pdfInput">Select PDF File:</label>
+    <input type="file" id="pdfInput" accept=".pdf">
+
+    <label for="excelFormat">Select Excel Format:</label>
+    <select id="excelFormat">
+      <option value="xlsx">XLSX (Excel 2007+)</option>
+      <option value="xls">XLS (Excel 97-2003)</option>
+      <option value="csv">CSV</option>
+    </select>
+
+    <button onclick="convertToExcel()">Convert and Download</button>
+
+    <!-- Google AdSense Placeholder -->
+    <div class="ads">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="1234567890"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+
+  <script>
+    async function convertToExcel() {
+      const fileInput = document.getElementById('pdfInput');
+      const format = document.getElementById('excelFormat').value;
+
+      if (!fileInput.files.length) {
+        alert("Please select a PDF file.");
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const reader = new FileReader();
+
+      reader.onload = async function () {
+        const typedarray = new Uint8Array(this.result);
+        const pdf = await pdfjsLib.getDocument({ data: typedarray }).promise;
+
+        let fullText = '';
+        for (let i = 1; i <= pdf.numPages; i++) {
+          const page = await pdf.getPage(i);
+          const content = await page.getTextContent();
+          const strings = content.items.map(item => item.str);
+          fullText += strings.join(' ') + '\n';
+        }
+
+        const rows = fullText.trim().split('\n').map(line => [line]);
+        const worksheet = XLSX.utils.aoa_to_sheet(rows);
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, "PDFData");
+
+        const filename = "converted." + format;
+        XLSX.writeFile(workbook, filename, { bookType: format });
+      };
+
+      reader.readAsArrayBuffer(file);
+    }
+  </script>
+</body>
+</html>

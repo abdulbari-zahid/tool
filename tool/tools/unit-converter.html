@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Converter | Conversion Tools</title>
+    <meta name="description" content="Convert between different units of measurement including length, weight, temperature, and more">
+    <meta name="keywords" content="unit converter, measurement converter, length converter, weight converter">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .converter {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .result-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .converted-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="converter">
+            <h2 class="text-center mb-4">Unit Converter</h2>
+            <form id="unitForm">
+                <div class="mb-3">
+                    <label for="category" class="form-label">Category</label>
+                    <select class="form-select" id="category" required>
+                        <option value="length">Length</option>
+                        <option value="weight">Weight</option>
+                        <option value="temperature">Temperature</option>
+                        <option value="area">Area</option>
+                        <option value="volume">Volume</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="amount" class="form-label">Amount</label>
+                    <input type="number" class="form-control" id="amount" required step="0.01">
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="fromUnit" class="form-label">From</label>
+                        <select class="form-select" id="fromUnit" required></select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="toUnit" class="form-label">To</label>
+                        <select class="form-select" id="toUnit" required></select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Convert</button>
+            </form>
+            
+            <div class="result-box" id="resultBox" style="display: none;">
+                <h3>Converted Value</h3>
+                <div class="converted-value" id="convertedValue"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const units = {
+            length: {
+                'm': 'Meters',
+                'km': 'Kilometers',
+                'cm': 'Centimeters',
+                'mm': 'Millimeters',
+                'in': 'Inches',
+                'ft': 'Feet',
+                'yd': 'Yards',
+                'mi': 'Miles'
+            },
+            weight: {
+                'kg': 'Kilograms',
+                'g': 'Grams',
+                'mg': 'Milligrams',
+                'lb': 'Pounds',
+                'oz': 'Ounces'
+            },
+            temperature: {
+                'c': 'Celsius',
+                'f': 'Fahrenheit',
+                'k': 'Kelvin'
+            },
+            area: {
+                'm²': 'Square Meters',
+                'km²': 'Square Kilometers',
+                'cm²': 'Square Centimeters',
+                'mm²': 'Square Millimeters',
+                'in²': 'Square Inches',
+                'ft²': 'Square Feet',
+                'yd²': 'Square Yards',
+                'mi²': 'Square Miles'
+            },
+            volume: {
+                'l': 'Liters',
+                'ml': 'Milliliters',
+                'm³': 'Cubic Meters',
+                'cm³': 'Cubic Centimeters',
+                'in³': 'Cubic Inches',
+                'ft³': 'Cubic Feet',
+                'gal': 'Gallons',
+                'qt': 'Quarts',
+                'pt': 'Pints'
+            }
+        };
+
+        const conversionFactors = {
+            length: {
+                'm': 1,
+                'km': 1000,
+                'cm': 0.01,
+                'mm': 0.001,
+                'in': 0.0254,
+                'ft': 0.3048,
+                'yd': 0.9144,
+                'mi': 1609.34
+            },
+            weight: {
+                'kg': 1,
+                'g': 0.001,
+                'mg': 0.000001,
+                'lb': 0.453592,
+                'oz': 0.0283495
+            },
+            temperature: {
+                'c': {
+                    'f': (c) => (c * 9/5) + 32,
+                    'k': (c) => c + 273.15
+                },
+                'f': {
+                    'c': (f) => (f - 32) * 5/9,
+                    'k': (f) => (f - 32) * 5/9 + 273.15
+                },
+                'k': {
+                    'c': (k) => k - 273.15,
+                    'f': (k) => (k - 273.15) * 9/5 + 32
+                }
+            },
+            area: {
+                'm²': 1,
+                'km²': 1000000,
+                'cm²': 0.0001,
+                'mm²': 0.000001,
+                'in²': 0.00064516,
+                'ft²': 0.092903,
+                'yd²': 0.836127,
+                'mi²': 2589988.11
+            },
+            volume: {
+                'l': 1,
+                'ml': 0.001,
+                'm³': 1000,
+                'cm³': 0.001,
+                'in³': 0.0163871,
+                'ft³': 28.3168,
+                'gal': 3.78541,
+                'qt': 0.946353,
+                'pt': 0.473176
+            }
+        };
+
+        function updateUnitOptions() {
+            const category = document.getElementById('category').value;
+            const fromUnit = document.getElementById('fromUnit');
+            const toUnit = document.getElementById('toUnit');
+            
+            fromUnit.innerHTML = '';
+            toUnit.innerHTML = '';
+            
+            Object.entries(units[category]).forEach(([value, label]) => {
+                const option1 = document.createElement('option');
+                option1.value = value;
+                option1.textContent = label;
+                fromUnit.appendChild(option1);
+                
+                const option2 = document.createElement('option');
+                option2.value = value;
+                option2.textContent = label;
+                toUnit.appendChild(option2);
+            });
+        }
+
+        document.getElementById('category').addEventListener('change', updateUnitOptions);
+        updateUnitOptions();
+
+        document.getElementById('unitForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const category = document.getElementById('category').value;
+            const amount = parseFloat(document.getElementById('amount').value);
+            const fromUnit = document.getElementById('fromUnit').value;
+            const toUnit = document.getElementById('toUnit').value;
+            
+            let result;
+            
+            if (category === 'temperature') {
+                result = conversionFactors.temperature[fromUnit][toUnit](amount);
+            } else {
+                const baseValue = amount * conversionFactors[category][fromUnit];
+                result = baseValue / conversionFactors[category][toUnit];
+            }
+            
+            document.getElementById('convertedValue').textContent = 
+                result.toFixed(6) + ' ' + toUnit;
+            document.getElementById('resultBox').style.display = 'block';
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Formatter - Multi-Tools Website</title>
+    <meta name="description" content="Format and validate your SQL queries online. Free, fast, and secure SQL formatting tool with syntax highlighting and error detection.">
+    <meta name="keyworplease in saray tools ki file banao or code likho or home page say connect karo or saray tools ka or home page ka ads setup kar ka ho or UI achi karo or seo friendly bhi hods" content="sql formatter, sql beautifier, sql prettifier, sql validator, sql online">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/monokai.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header"></header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card tool-interface">
+                    <div class="card-body">
+                        <h1 class="text-center mb-4">SQL Formatter</h1>
+                        <p class="text-center mb-4">Format and validate your SQL queries</p>
+                        
+                        <!-- Ad Space -->
+                        <div class="ad-container text-center mb-4">
+                            <ins class="adsbygoogle"
+                                 style="display:block"
+                                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                                 data-ad-slot="XXXXXXXXXX"
+                                 data-ad-format="auto"
+                                 data-full-width-responsive="true"></ins>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="autoFormat" checked>
+                                    <label class="form-check-label" for="autoFormat">Auto-format on input</label>
+                                </div>
+                                <div class="btn-group">
+                                    <button class="btn btn-outline-primary" onclick="minifySQL()">
+                                        <i class="fas fa-compress-alt me-2"></i>Minify
+                                    </button>
+                                    <button class="btn btn-outline-primary" onclick="copyToClipboard()">
+                                        <i class="fas fa-copy me-2"></i>Copy
+                                    </button>
+                                    <button class="btn btn-outline-primary" onclick="clearInput()">
+                                        <i class="fas fa-trash me-2"></i>Clear
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="editor-container">
+                                <textarea id="sqlInput" class="form-control" rows="10" placeholder="Paste your SQL query here..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="stat-box p-3">
+                                    <h5>Characters</h5>
+                                    <p id="charCount">0</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="stat-box p-3">
+                                    <h5>Lines</h5>
+                                    <p id="lineCount">0</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-danger" role="alert" id="errorAlert" style="display: none;">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            <span id="errorMessage"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer"></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/sql/sql.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sql-formatter@4.0.2/dist/sql-formatter.min.js"></script>
+    <script>
+        // Load header and footer
+        fetch('../header.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('header').innerHTML = data);
+
+        fetch('../footer.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('footer').innerHTML = data);
+
+        // Initialize CodeMirror
+        const editor = CodeMirror.fromTextArea(document.getElementById('sqlInput'), {
+            mode: 'text/x-sql',
+            theme: 'monokai',
+            lineNumbers: true,
+            autoCloseBrackets: true,
+            matchBrackets: true,
+            indentUnit: 4,
+            lineWrapping: true,
+            gutters: ['CodeMirror-linenumbers', 'CodeMirror-foldgutter'],
+            foldGutter: true,
+            extraKeys: {
+                'Ctrl-Space': 'autocomplete',
+                'Tab': 'indentMore',
+                'Shift-Tab': 'indentLess'
+            }
+        });
+
+        // Update statistics
+        editor.on('change', () => {
+            const content = editor.getValue();
+            document.getElementById('charCount').textContent = content.length;
+            document.getElementById('lineCount').textContent = content.split('\n').length;
+            
+            if (document.getElementById('autoFormat').checked) {
+                formatSQL();
+            }
+        });
+
+        function formatSQL() {
+            try {
+                const input = editor.getValue();
+                if (!input.trim()) return;
+
+                const formatted = sqlFormatter.format(input, {
+                    uppercase: true,
+                    linesBetweenQueries: 2,
+                    indentStyle: 'standard'
+                });
+                editor.setValue(formatted);
+                document.getElementById('errorAlert').style.display = 'none';
+            } catch (error) {
+                document.getElementById('errorAlert').style.display = 'block';
+                document.getElementById('errorMessage').textContent = error.message;
+            }
+        }
+
+        function minifySQL() {
+            try {
+                const input = editor.getValue();
+                if (!input.trim()) return;
+
+                // Simple SQL minification
+                let minified = input
+                    .replace(/\s+/g, ' ') // Replace multiple spaces with single space
+                    .replace(/\s*\(\s*/g, '(') // Remove spaces around (
+                    .replace(/\s*\)\s*/g, ')') // Remove spaces around )
+                    .replace(/\s*,\s*/g, ',') // Remove spaces around ,
+                    .replace(/\s*;\s*/g, ';') // Remove spaces around ;
+                    .replace(/\/\*[\s\S]*?\*\//g, '') // Remove comments
+                    .replace(/--.*$/gm, '') // Remove single-line comments
+                    .trim(); // Remove leading/trailing spaces
+
+                editor.setValue(minified);
+                document.getElementById('errorAlert').style.display = 'none';
+            } catch (error) {
+                document.getElementById('errorAlert').style.display = 'block';
+                document.getElementById('errorMessage').textContent = error.message;
+            }
+        }
+
+        function copyToClipboard() {
+            const content = editor.getValue();
+            navigator.clipboard.writeText(content).then(() => {
+                const button = document.querySelector('button[onclick="copyToClipboard()"]');
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check me-2"></i>Copied!';
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                }, 2000);
+            });
+        }
+
+        function clearInput() {
+            editor.setValue('');
+            document.getElementById('charCount').textContent = '0';
+            document.getElementById('lineCount').textContent = '0';
+            document.getElementById('errorAlert').style.display = 'none';
+        }
+
+        // Initialize ads
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+</body>
+</html> 

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Counter - Multi-Tools Hub</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header will be dynamically loaded here -->
+    <div id="header-container"></div>
+
+    <main class="container my-4">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h1 class="card-title text-center mb-4">Character Counter</h1>
+                        
+                        <!-- Tool Description -->
+                        <p class="text-muted text-center mb-4">
+                            Count characters, words, and lines in your text with detailed statistics.
+                        </p>
+
+                        <!-- Tool Interface -->
+                        <div class="tool-interface">
+                            <!-- Text Input Area -->
+                            <div class="mb-4">
+                                <textarea id="textInput" class="form-control" rows="10" 
+                                    placeholder="Type or paste your text here..."></textarea>
+                            </div>
+
+                            <!-- Statistics Display -->
+                            <div class="row text-center mb-4">
+                                <div class="col-md-4">
+                                    <div class="stat-box p-3 border rounded">
+                                        <h5>Characters</h5>
+                                        <p id="charCount" class="mb-0">0</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="stat-box p-3 border rounded">
+                                        <h5>Words</h5>
+                                        <p id="wordCount" class="mb-0">0</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="stat-box p-3 border rounded">
+                                        <h5>Lines</h5>
+                                        <p id="lineCount" class="mb-0">0</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Detailed Statistics -->
+                            <div class="detailed-stats mb-4">
+                                <h5 class="text-center mb-3">Detailed Statistics</h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <ul class="list-group">
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                Characters (with spaces)
+                                                <span id="charWithSpaces" class="badge bg-primary rounded-pill">0</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                Characters (without spaces)
+                                                <span id="charWithoutSpaces" class="badge bg-primary rounded-pill">0</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                Spaces
+                                                <span id="spaceCount" class="badge bg-primary rounded-pill">0</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <ul class="list-group">
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                Average Word Length
+                                                <span id="avgWordLength" class="badge bg-primary rounded-pill">0</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                Longest Word
+                                                <span id="longestWord" class="badge bg-primary rounded-pill">-</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                Shortest Word
+                                                <span id="shortestWord" class="badge bg-primary rounded-pill">-</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="d-flex justify-content-center gap-2">
+                                <button id="clearBtn" class="btn btn-outline-danger">
+                                    <i class="fas fa-trash me-2"></i>Clear Text
+                                </button>
+                                <button id="copyBtn" class="btn btn-outline-primary">
+                                    <i class="fas fa-copy me-2"></i>Copy Text
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ad Section -->
+                <div class="ad-container mt-4">
+                    <!-- Ad space will be added here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer will be dynamically loaded here -->
+    <div id="footer-container"></div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../assets/js/header.js"></script>
+    <script src="../assets/js/footer.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const textInput = document.getElementById('textInput');
+            const charCount = document.getElementById('charCount');
+            const wordCount = document.getElementById('wordCount');
+            const lineCount = document.getElementById('lineCount');
+            const charWithSpaces = document.getElementById('charWithSpaces');
+            const charWithoutSpaces = document.getElementById('charWithoutSpaces');
+            const spaceCount = document.getElementById('spaceCount');
+            const avgWordLength = document.getElementById('avgWordLength');
+            const longestWord = document.getElementById('longestWord');
+            const shortestWord = document.getElementById('shortestWord');
+            const clearBtn = document.getElementById('clearBtn');
+            const copyBtn = document.getElementById('copyBtn');
+
+            // Function to count characters with spaces
+            function countCharactersWithSpaces(text) {
+                return text.length;
+            }
+
+            // Function to count characters without spaces
+            function countCharactersWithoutSpaces(text) {
+                return text.replace(/\s/g, '').length;
+            }
+
+            // Function to count spaces
+            function countSpaces(text) {
+                return (text.match(/\s/g) || []).length;
+            }
+
+            // Function to count words
+            function countWords(text) {
+                return text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+            }
+
+            // Function to count lines
+            function countLines(text) {
+                return text === '' ? 0 : text.split(/\r\n|\r|\n/).length;
+            }
+
+            // Function to get word statistics
+            function getWordStats(text) {
+                const words = text.trim().split(/\s+/).filter(word => word.length > 0);
+                if (words.length === 0) return { avg: 0, longest: '-', shortest: '-' };
+
+                const lengths = words.map(word => word.length);
+                const totalLength = lengths.reduce((a, b) => a + b, 0);
+                const avg = Math.round(totalLength / words.length);
+                const longest = Math.max(...lengths);
+                const shortest = Math.min(...lengths);
+
+                return {
+                    avg,
+                    longest: words.find(word => word.length === longest),
+                    shortest: words.find(word => word.length === shortest)
+                };
+            }
+
+            // Update counts in real-time
+            textInput.addEventListener('input', function() {
+                const text = this.value;
+                
+                // Basic counts
+                charCount.textContent = countCharactersWithSpaces(text);
+                wordCount.textContent = countWords(text);
+                lineCount.textContent = countLines(text);
+                
+                // Detailed counts
+                charWithSpaces.textContent = countCharactersWithSpaces(text);
+                charWithoutSpaces.textContent = countCharactersWithoutSpaces(text);
+                spaceCount.textContent = countSpaces(text);
+                
+                // Word statistics
+                const stats = getWordStats(text);
+                avgWordLength.textContent = stats.avg;
+                longestWord.textContent = stats.longest;
+                shortestWord.textContent = stats.shortest;
+            });
+
+            // Clear text
+            clearBtn.addEventListener('click', function() {
+                textInput.value = '';
+                charCount.textContent = '0';
+                wordCount.textContent = '0';
+                lineCount.textContent = '0';
+                charWithSpaces.textContent = '0';
+                charWithoutSpaces.textContent = '0';
+                spaceCount.textContent = '0';
+                avgWordLength.textContent = '0';
+                longestWord.textContent = '-';
+                shortestWord.textContent = '-';
+            });
+
+            // Copy text
+            copyBtn.addEventListener('click', function() {
+                textInput.select();
+                document.execCommand('copy');
+                
+                // Show feedback
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="fas fa-check me-2"></i>Copied!';
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html> 

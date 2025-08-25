@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Font Generator - Create Custom Font Styles</title>
+    <meta name="description" content="Generate custom font styles online. Create beautiful text with various fonts, colors, and effects. Perfect for social media and design projects.">
+    <meta name="keywords" content="font generator, text generator, font style, text style, font tools">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Multi-Tools</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#tools">All Tools</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <h1 class="text-center mb-4">Font Generator</h1>
+                
+                <!-- Ad Space -->
+                <div class="ad-container text-center mb-4">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                         data-ad-slot="XXXXXXXXXX"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                </div>
+
+                <!-- Font Generator Interface -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <form id="fontForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="textInput" class="form-label">Enter Text</label>
+                                    <input type="text" class="form-control" id="textInput" value="Sample Text">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="fontFamily" class="form-label">Font Family</label>
+                                    <select class="form-select" id="fontFamily">
+                                        <option value="Arial">Arial</option>
+                                        <option value="Times New Roman">Times New Roman</option>
+                                        <option value="Courier New">Courier New</option>
+                                        <option value="Georgia">Georgia</option>
+                                        <option value="Verdana">Verdana</option>
+                                        <option value="Roboto">Roboto</option>
+                                        <option value="Open Sans">Open Sans</option>
+                                        <option value="Lato">Lato</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3 mb-3">
+                                    <label for="fontSize" class="form-label">Font Size</label>
+                                    <input type="range" class="form-range" id="fontSize" min="12" max="72" value="24">
+                                    <div class="text-center" id="fontSizeValue">24px</div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="fontWeight" class="form-label">Font Weight</label>
+                                    <select class="form-select" id="fontWeight">
+                                        <option value="normal">Normal</option>
+                                        <option value="bold">Bold</option>
+                                        <option value="lighter">Lighter</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="fontStyle" class="form-label">Font Style</label>
+                                    <select class="form-select" id="fontStyle">
+                                        <option value="normal">Normal</option>
+                                        <option value="italic">Italic</option>
+                                        <option value="oblique">Oblique</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="textColor" class="form-label">Text Color</label>
+                                    <input type="color" class="form-control form-control-color" id="textColor" value="#000000">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="textDecoration" class="form-label">Text Decoration</label>
+                                    <select class="form-select" id="textDecoration">
+                                        <option value="none">None</option>
+                                        <option value="underline">Underline</option>
+                                        <option value="line-through">Line Through</option>
+                                        <option value="overline">Overline</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="textTransform" class="form-label">Text Transform</label>
+                                    <select class="form-select" id="textTransform">
+                                        <option value="none">None</option>
+                                        <option value="uppercase">Uppercase</option>
+                                        <option value="lowercase">Lowercase</option>
+                                        <option value="capitalize">Capitalize</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="letterSpacing" class="form-label">Letter Spacing</label>
+                                    <input type="range" class="form-range" id="letterSpacing" min="-5" max="20" value="0">
+                                    <div class="text-center" id="letterSpacingValue">0px</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="lineHeight" class="form-label">Line Height</label>
+                                    <input type="range" class="form-range" id="lineHeight" min="1" max="3" step="0.1" value="1.2">
+                                    <div class="text-center" id="lineHeightValue">1.2</div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Preview Section -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Preview</h5>
+                        <div class="preview-container p-4 border rounded">
+                            <div id="textPreview">Sample Text</div>
+                        </div>
+                        <div class="d-grid gap-2 mt-3">
+                            <button class="btn btn-primary" id="copyText">Copy Text</button>
+                            <button class="btn btn-outline-secondary" id="downloadImage">Download as Image</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tips Section -->
+                <div class="alert alert-info">
+                    <h4 class="alert-heading">Font Styling Tips</h4>
+                    <ul class="mb-0">
+                        <li>Use appropriate font sizes for different contexts</li>
+                        <li>Maintain good contrast between text and background</li>
+                        <li>Consider readability when choosing font styles</li>
+                        <li>Use font weights to create visual hierarchy</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Multi-Tools</h5>
+                    <p>Free online tools for everyone</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-12 text-center">
+                    <p class="mb-0">&copy; 2024 Multi-Tools. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script>
+        // Initialize ads
+        (adsbygoogle = window.adsbygoogle || []).push({});
+
+        const textInput = document.getElementById('textInput');
+        const fontFamily = document.getElementById('fontFamily');
+        const fontSize = document.getElementById('fontSize');
+        const fontSizeValue = document.getElementById('fontSizeValue');
+        const fontWeight = document.getElementById('fontWeight');
+        const fontStyle = document.getElementById('fontStyle');
+        const textColor = document.getElementById('textColor');
+        const textDecoration = document.getElementById('textDecoration');
+        const textTransform = document.getElementById('textTransform');
+        const letterSpacing = document.getElementById('letterSpacing');
+        const letterSpacingValue = document.getElementById('letterSpacingValue');
+        const lineHeight = document.getElementById('lineHeight');
+        const lineHeightValue = document.getElementById('lineHeightValue');
+        const textPreview = document.getElementById('textPreview');
+        const copyText = document.getElementById('copyText');
+        const downloadImage = document.getElementById('downloadImage');
+
+        function updatePreview() {
+            textPreview.style.fontFamily = fontFamily.value;
+            textPreview.style.fontSize = fontSize.value + 'px';
+            textPreview.style.fontWeight = fontWeight.value;
+            textPreview.style.fontStyle = fontStyle.value;
+            textPreview.style.color = textColor.value;
+            textPreview.style.textDecoration = textDecoration.value;
+            textPreview.style.textTransform = textTransform.value;
+            textPreview.style.letterSpacing = letterSpacing.value + 'px';
+            textPreview.style.lineHeight = lineHeight.value;
+            textPreview.textContent = textInput.value;
+        }
+
+        fontSize.addEventListener('input', function() {
+            fontSizeValue.textContent = this.value + 'px';
+            updatePreview();
+        });
+
+        letterSpacing.addEventListener('input', function() {
+            letterSpacingValue.textContent = this.value + 'px';
+            updatePreview();
+        });
+
+        lineHeight.addEventListener('input', function() {
+            lineHeightValue.textContent = this.value;
+            updatePreview();
+        });
+
+        textInput.addEventListener('input', updatePreview);
+        fontFamily.addEventListener('change', updatePreview);
+        fontWeight.addEventListener('change', updatePreview);
+        fontStyle.addEventListener('change', updatePreview);
+        textColor.addEventListener('input', updatePreview);
+        textDecoration.addEventListener('change', updatePreview);
+        textTransform.addEventListener('change', updatePreview);
+
+        copyText.addEventListener('click', function() {
+            navigator.clipboard.writeText(textPreview.textContent)
+                .then(() => {
+                    const alert = document.createElement('div');
+                    alert.className = 'alert alert-success mt-2';
+                    alert.textContent = 'Text copied to clipboard!';
+                    textPreview.parentNode.appendChild(alert);
+                    setTimeout(() => alert.remove(), 2000);
+                })
+                .catch(err => console.error('Failed to copy: ', err));
+        });
+
+        downloadImage.addEventListener('click', function() {
+            html2canvas(textPreview).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'styled-text.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        });
+
+        // Initialize preview
+        updatePreview();
+    </script>
+</body>
+</html> 

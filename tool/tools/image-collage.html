@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Collage - Multi-Tools Website</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header"></header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card tool-interface">
+                    <div class="card-body">
+                        <h1 class="text-center mb-4">Image Collage</h1>
+                        <p class="text-center mb-4">Create beautiful collages from your images</p>
+                        
+                        <!-- Ad Space -->
+                        <div class="ad-container text-center mb-4">
+                            <ins class="adsbygoogle"
+                                 style="display:block"
+                                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                                 data-ad-slot="XXXXXXXXXX"
+                                 data-ad-format="auto"
+                                 data-full-width-responsive="true"></ins>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="upload-area p-5 text-center border rounded" id="dropArea">
+                                <i class="fas fa-cloud-upload-alt fa-3x mb-3"></i>
+                                <h5>Drag & Drop your images here</h5>
+                                <p class="text-muted">or</p>
+                                <input type="file" id="fileInput" accept="image/*" multiple class="d-none">
+                                <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                                    <i class="fas fa-folder-open me-2"></i>Choose Files
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="gridLayout" class="form-label">Grid Layout</label>
+                                    <select class="form-select" id="gridLayout">
+                                        <option value="2x2">2x2 Grid</option>
+                                        <option value="3x3">3x3 Grid</option>
+                                        <option value="4x4">4x4 Grid</option>
+                                        <option value="1x2">1x2 Grid</option>
+                                        <option value="2x1">2x1 Grid</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="spacing" class="form-label">Spacing</label>
+                                    <input type="range" class="form-range" id="spacing" min="0" max="50" value="10">
+                                    <div class="d-flex justify-content-between">
+                                        <span>0px</span>
+                                        <span id="spacingValue">10px</span>
+                                        <span>50px</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="borderRadius" class="form-label">Border Radius</label>
+                                    <input type="range" class="form-range" id="borderRadius" min="0" max="50" value="0">
+                                    <div class="d-flex justify-content-between">
+                                        <span>0px</span>
+                                        <span id="borderRadiusValue">0px</span>
+                                        <span>50px</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="outputFormat" class="form-label">Output Format</label>
+                                    <select class="form-select" id="outputFormat">
+                                        <option value="jpeg">JPEG</option>
+                                        <option value="png">PNG</option>
+                                        <option value="webp">WebP</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="stat-box p-3">
+                                    <h5>Total Images</h5>
+                                    <p id="totalImages">0</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="stat-box p-3">
+                                    <h5>Collage Size</h5>
+                                    <p id="collageSize">0 KB</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="preview-area mb-4 text-center">
+                            <div id="collagePreview" class="border rounded p-3" style="min-height: 300px; display: none;"></div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-primary" onclick="createCollage()" id="createBtn" disabled>
+                                <i class="fas fa-th me-2"></i>Create Collage
+                            </button>
+                            <button class="btn btn-outline-primary" onclick="downloadCollage()" id="downloadBtn" disabled>
+                                <i class="fas fa-download me-2"></i>Download
+                            </button>
+                            <button class="btn btn-outline-danger" onclick="clearCollage()">
+                                <i class="fas fa-trash me-2"></i>Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer"></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load header and footer
+        fetch('../header.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('header').innerHTML = data);
+
+        fetch('../footer.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('footer').innerHTML = data);
+
+        const dropArea = document.getElementById('dropArea');
+        const fileInput = document.getElementById('fileInput');
+        const collagePreview = document.getElementById('collagePreview');
+        const createBtn = document.getElementById('createBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const spacing = document.getElementById('spacing');
+        const spacingValue = document.getElementById('spacingValue');
+        const borderRadius = document.getElementById('borderRadius');
+        const borderRadiusValue = document.getElementById('borderRadiusValue');
+        let images = [];
+        let canvas = null;
+
+        // Prevent default drag behaviors
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, preventDefaults, false);
+            document.body.addEventListener(eventName, preventDefaults, false);
+        });
+
+        // Highlight drop area when item is dragged over it
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropArea.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, unhighlight, false);
+        });
+
+        // Handle dropped files
+        dropArea.addEventListener('drop', handleDrop, false);
+        fileInput.addEventListener('change', handleFiles, false);
+        spacing.addEventListener('input', updateSpacingValue);
+        borderRadius.addEventListener('input', updateBorderRadiusValue);
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        function highlight(e) {
+            dropArea.classList.add('bg-light');
+        }
+
+        function unhighlight(e) {
+            dropArea.classList.remove('bg-light');
+        }
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles({ target: { files: files } });
+        }
+
+        function handleFiles(e) {
+            const files = Array.from(e.target.files).filter(file => file.type.startsWith('image/'));
+            if (files.length > 0) {
+                images = files;
+                document.getElementById('totalImages').textContent = files.length;
+                createBtn.disabled = false;
+                updatePreview();
+            }
+        }
+
+        function updateSpacingValue() {
+            spacingValue.textContent = spacing.value + 'px';
+        }
+
+        function updateBorderRadiusValue() {
+            borderRadiusValue.textContent = borderRadius.value + 'px';
+        }
+
+        function updatePreview() {
+            collagePreview.innerHTML = '';
+            collagePreview.style.display = 'block';
+
+            const gridLayout = document.getElementById('gridLayout').value;
+            const [rows, cols] = gridLayout.split('x').map(Number);
+            const totalCells = rows * cols;
+            const imagesToShow = images.slice(0, totalCells);
+
+            collagePreview.style.display = 'grid';
+            collagePreview.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+            collagePreview.style.gap = spacing.value + 'px';
+
+            imagesToShow.forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.style.width = '100%';
+                    img.style.height = '100%';
+                    img.style.objectFit = 'cover';
+                    img.style.borderRadius = borderRadius.value + 'px';
+                    collagePreview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function createCollage() {
+            if (images.length === 0) return;
+
+            const gridLayout = document.getElementById('gridLayout').value;
+            const [rows, cols] = gridLayout.split('x').map(Number);
+            const totalCells = rows * cols;
+            const imagesToUse = images.slice(0, totalCells);
+            const spacingValue = parseInt(spacing.value);
+            const borderRadiusValue = parseInt(borderRadius.value);
+            const format = document.getElementById('outputFormat').value;
+
+            // Create a canvas for the collage
+            canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+
+            // Calculate cell dimensions
+            const cellWidth = 800 / cols;
+            const cellHeight = 800 / rows;
+
+            // Set canvas size
+            canvas.width = 800 + (spacingValue * (cols - 1));
+            canvas.height = 800 + (spacingValue * (rows - 1));
+
+            // Draw images
+            let loadedImages = 0;
+            imagesToUse.forEach((file, index) => {
+                const img = new Image();
+                img.onload = function() {
+                    const row = Math.floor(index / cols);
+                    const col = index % cols;
+                    const x = col * (cellWidth + spacingValue);
+                    const y = row * (cellHeight + spacingValue);
+
+                    // Create rounded rectangle path
+                    ctx.beginPath();
+                    ctx.moveTo(x + borderRadiusValue, y);
+                    ctx.lineTo(x + cellWidth - borderRadiusValue, y);
+                    ctx.quadraticCurveTo(x + cellWidth, y, x + cellWidth, y + borderRadiusValue);
+                    ctx.lineTo(x + cellWidth, y + cellHeight - borderRadiusValue);
+                    ctx.quadraticCurveTo(x + cellWidth, y + cellHeight, x + cellWidth - borderRadiusValue, y + cellHeight);
+                    ctx.lineTo(x + borderRadiusValue, y + cellHeight);
+                    ctx.quadraticCurveTo(x, y + cellHeight, x, y + cellHeight - borderRadiusValue);
+                    ctx.lineTo(x, y + borderRadiusValue);
+                    ctx.quadraticCurveTo(x, y, x + borderRadiusValue, y);
+                    ctx.closePath();
+                    ctx.clip();
+
+                    // Draw image
+                    ctx.drawImage(img, x, y, cellWidth, cellHeight);
+                    ctx.restore();
+
+                    loadedImages++;
+                    if (loadedImages === imagesToUse.length) {
+                        const blob = dataURLtoBlob(canvas.toDataURL(`image/${format}`));
+                        document.getElementById('collageSize').textContent = formatFileSize(blob.size);
+                        downloadBtn.disabled = false;
+                        downloadBtn.onclick = function() {
+                            downloadBlob(blob, `collage.${format}`);
+                        };
+                    }
+                };
+                img.src = URL.createObjectURL(file);
+            });
+        }
+
+        function dataURLtoBlob(dataurl) {
+            const arr = dataurl.split(',');
+            const mime = arr[0].match(/:(.*?);/)[1];
+            const bstr = atob(arr[1]);
+            let n = bstr.length;
+            const u8arr = new Uint8Array(n);
+            while (n--) {
+                u8arr[n] = bstr.charCodeAt(n);
+            }
+            return new Blob([u8arr], { type: mime });
+        }
+
+        function downloadBlob(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function clearCollage() {
+            images = [];
+            collagePreview.innerHTML = '';
+            collagePreview.style.display = 'none';
+            fileInput.value = '';
+            createBtn.disabled = true;
+            downloadBtn.disabled = true;
+            spacing.value = 10;
+            spacingValue.textContent = '10px';
+            borderRadius.value = 0;
+            borderRadiusValue.textContent = '0px';
+            document.getElementById('totalImages').textContent = '0';
+            document.getElementById('collageSize').textContent = '0 KB';
+        }
+
+        // Initialize ads
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+</body>
+</html> 

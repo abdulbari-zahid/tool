@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Compressor - Multi-Tools Hub</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header will be dynamically loaded here -->
+    <div id="header-container"></div>
+
+    <main class="container my-4">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h1 class="card-title text-center mb-4">Image Compressor</h1>
+                        
+                        <!-- Tool Description -->
+                        <p class="text-muted text-center mb-4">
+                            Reduce your image file size while maintaining acceptable quality. Perfect for web optimization.
+                        </p>
+
+                        <!-- Tool Interface -->
+                        <div class="tool-interface">
+                            <!-- Image Upload Area -->
+                            <div class="mb-4">
+                                <div class="upload-area p-4 border rounded text-center" id="dropZone">
+                                    <i class="fas fa-cloud-upload-alt fa-3x mb-3 text-primary"></i>
+                                    <h5>Drag & Drop your image here</h5>
+                                    <p class="text-muted">or</p>
+                                    <input type="file" id="fileInput" class="d-none" accept="image/*">
+                                    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                                        <i class="fas fa-folder-open me-2"></i>Choose File
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Image Preview -->
+                            <div class="preview-area mb-4 d-none" id="previewArea">
+                                <h5 class="mb-3">Preview</h5>
+                                <div class="border rounded p-3 text-center">
+                                    <img id="imagePreview" class="img-fluid" style="max-height: 300px;">
+                                </div>
+                            </div>
+
+                            <!-- Compression Options -->
+                            <div class="compression-options mb-4">
+                                <h5>Compression Options</h5>
+                                
+                                <!-- Quality Slider -->
+                                <div class="mb-3">
+                                    <label for="qualitySlider" class="form-label">Quality: <span id="qualityValue">80</span>%</label>
+                                    <input type="range" class="form-range" id="qualitySlider" min="1" max="100" value="80">
+                                    <div class="d-flex justify-content-between">
+                                        <small class="text-muted">Low Quality</small>
+                                        <small class="text-muted">High Quality</small>
+                                    </div>
+                                </div>
+
+                                <!-- Format Selection -->
+                                <div class="mb-3">
+                                    <label class="form-label">Output Format</label>
+                                    <div class="btn-group w-100" role="group">
+                                        <input type="radio" class="btn-check" name="format" id="formatJpg" value="jpg" checked>
+                                        <label class="btn btn-outline-primary" for="formatJpg">JPG</label>
+                                        
+                                        <input type="radio" class="btn-check" name="format" id="formatPng" value="png">
+                                        <label class="btn btn-outline-primary" for="formatPng">PNG</label>
+                                        
+                                        <input type="radio" class="btn-check" name="format" id="formatWebp" value="webp">
+                                        <label class="btn btn-outline-primary" for="formatWebp">WebP</label>
+                                    </div>
+                                </div>
+
+                                <!-- Advanced Options -->
+                                <div class="advanced-options mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="preserveMetadata" checked>
+                                        <label class="form-check-label" for="preserveMetadata">
+                                            Preserve Metadata
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="action-buttons mb-4">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <button id="compressBtn" class="btn btn-primary w-100" disabled>
+                                            <i class="fas fa-compress me-2"></i>Compress Image
+                                        </button>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <button id="clearBtn" class="btn btn-outline-danger w-100">
+                                            <i class="fas fa-trash me-2"></i>Clear
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Results Area -->
+                            <div class="results-area mb-4 d-none" id="resultsArea">
+                                <div class="alert alert-success">
+                                    <h5 class="alert-heading">Compression Complete!</h5>
+                                    <p>Your image has been compressed successfully.</p>
+                                    <hr>
+                                    <button id="downloadBtn" class="btn btn-success">
+                                        <i class="fas fa-download me-2"></i>Download Compressed Image
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Statistics -->
+                            <div class="statistics mb-4">
+                                <div class="row text-center">
+                                    <div class="col-md-4">
+                                        <div class="stat-box p-3 border rounded">
+                                            <h5>Original Size</h5>
+                                            <p id="originalSize" class="mb-0">0 KB</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="stat-box p-3 border rounded">
+                                            <h5>Compressed Size</h5>
+                                            <p id="compressedSize" class="mb-0">-</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="stat-box p-3 border rounded">
+                                            <h5>Reduction</h5>
+                                            <p id="reduction" class="mb-0">-</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ad Section -->
+                <div class="ad-container mt-4">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                         data-ad-slot="XXXXXXXXXX"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer will be dynamically loaded here -->
+    <div id="footer-container"></div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../assets/js/header.js"></script>
+    <script src="../assets/js/footer.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropZone = document.getElementById('dropZone');
+            const fileInput = document.getElementById('fileInput');
+            const previewArea = document.getElementById('previewArea');
+            const imagePreview = document.getElementById('imagePreview');
+            const compressBtn = document.getElementById('compressBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const resultsArea = document.getElementById('resultsArea');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const qualitySlider = document.getElementById('qualitySlider');
+            const qualityValue = document.getElementById('qualityValue');
+            const originalSize = document.getElementById('originalSize');
+            const compressedSize = document.getElementById('compressedSize');
+            const reduction = document.getElementById('reduction');
+            const preserveMetadata = document.getElementById('preserveMetadata');
+
+            let currentFile = null;
+            let compressedBlob = null;
+
+            // Update quality value display
+            qualitySlider.addEventListener('input', function() {
+                qualityValue.textContent = this.value;
+            });
+
+            // Prevent default drag behaviors
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, preventDefaults, false);
+                document.body.addEventListener(eventName, preventDefaults, false);
+            });
+
+            // Highlight drop zone when item is dragged over it
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, highlight, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, unhighlight, false);
+            });
+
+            // Handle dropped files
+            dropZone.addEventListener('drop', handleDrop, false);
+            fileInput.addEventListener('change', handleFiles, false);
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            function highlight(e) {
+                dropZone.classList.add('border-primary');
+            }
+
+            function unhighlight(e) {
+                dropZone.classList.remove('border-primary');
+            }
+
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                handleFiles({ target: { files: files } });
+            }
+
+            function handleFiles(e) {
+                const file = e.target.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    currentFile = file;
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        imagePreview.src = e.target.result;
+                        previewArea.classList.remove('d-none');
+                        compressBtn.disabled = false;
+                        
+                        // Update statistics
+                        originalSize.textContent = formatFileSize(file.size);
+                    };
+                    
+                    reader.readAsDataURL(file);
+                } else {
+                    alert('Please select a valid image file.');
+                }
+            }
+
+            function formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+
+            function calculateReduction(originalSize, compressedSize) {
+                const reduction = ((originalSize - compressedSize) / originalSize) * 100;
+                return reduction.toFixed(2) + '%';
+            }
+
+            // Compress button click handler
+            compressBtn.addEventListener('click', function() {
+                if (currentFile) {
+                    const quality = parseInt(qualitySlider.value) / 100;
+                    const format = document.querySelector('input[name="format"]:checked').value;
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    const img = new Image();
+                    
+                    img.onload = function() {
+                        canvas.width = img.width;
+                        canvas.height = img.height;
+                        ctx.drawImage(img, 0, 0);
+                        
+                        // Convert to selected format
+                        let mimeType;
+                        switch(format) {
+                            case 'jpg':
+                                mimeType = 'image/jpeg';
+                                break;
+                            case 'png':
+                                mimeType = 'image/png';
+                                break;
+                            case 'webp':
+                                mimeType = 'image/webp';
+                                break;
+                        }
+                        
+                        // Convert to blob
+                        canvas.toBlob(function(blob) {
+                            compressedBlob = blob;
+                            
+                            // Update statistics
+                            compressedSize.textContent = formatFileSize(blob.size);
+                            reduction.textContent = calculateReduction(currentFile.size, blob.size);
+                            
+                            // Show results
+                            resultsArea.classList.remove('d-none');
+                            
+                            // Set up download
+                            downloadBtn.onclick = function() {
+                                const link = document.createElement('a');
+                                link.download = currentFile.name.replace(/\.[^/.]+$/, '') + '_compressed.' + format;
+                                link.href = URL.createObjectURL(blob);
+                                link.click();
+                            };
+                        }, mimeType, quality);
+                    };
+                    
+                    img.src = URL.createObjectURL(currentFile);
+                }
+            });
+
+            // Clear button click handler
+            clearBtn.addEventListener('click', function() {
+                currentFile = null;
+                compressedBlob = null;
+                fileInput.value = '';
+                previewArea.classList.add('d-none');
+                resultsArea.classList.add('d-none');
+                compressBtn.disabled = true;
+                originalSize.textContent = '0 KB';
+                compressedSize.textContent = '-';
+                reduction.textContent = '-';
+            });
+        });
+    </script>
+</body>
+</html> 

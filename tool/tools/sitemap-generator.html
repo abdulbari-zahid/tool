@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitemap Generator - Multi-Tools Website</title>
+    <meta name="description" content="Generate XML sitemaps for your website. Free, fast, and secure sitemap generator with customizable options.">
+    <meta name="keywords" content="sitemap generator, xml sitemap, website sitemap, seo sitemap, sitemap creator">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header"></header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card tool-interface">
+                    <div class="card-body">
+                        <h1 class="text-center mb-4">Sitemap Generator</h1>
+                        <p class="text-center mb-4">Generate XML sitemaps for your website</p>
+                        
+                        <!-- Ad Space -->
+                        <div class="ad-container text-center mb-4">
+                            <ins class="adsbygoogle"
+                                 style="display:block"
+                                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                                 data-ad-slot="XXXXXXXXXX"
+                                 data-ad-format="auto"
+                                 data-full-width-responsive="true"></ins>
+                        </div>
+
+                        <form id="sitemapForm" class="mb-4">
+                            <div class="mb-3">
+                                <label for="websiteUrl" class="form-label">Website URL</label>
+                                <input type="url" class="form-control" id="websiteUrl" placeholder="https://example.com" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="urls" class="form-label">URLs (one per line)</label>
+                                <textarea class="form-control" id="urls" rows="10" placeholder="https://example.com/page1&#10;https://example.com/page2" required></textarea>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="changeFreq" class="form-label">Change Frequency</label>
+                                    <select class="form-select" id="changeFreq">
+                                        <option value="always">Always</option>
+                                        <option value="hourly">Hourly</option>
+                                        <option value="daily">Daily</option>
+                                        <option value="weekly">Weekly</option>
+                                        <option value="monthly">Monthly</option>
+                                        <option value="yearly">Yearly</option>
+                                        <option value="never">Never</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="priority" class="form-label">Priority (0.0 - 1.0)</label>
+                                    <select class="form-select" id="priority">
+                                        <option value="1.0">1.0 (Highest)</option>
+                                        <option value="0.9">0.9</option>
+                                        <option value="0.8">0.8</option>
+                                        <option value="0.7">0.7</option>
+                                        <option value="0.6">0.6</option>
+                                        <option value="0.5">0.5 (Default)</option>
+                                        <option value="0.4">0.4</option>
+                                        <option value="0.3">0.3</option>
+                                        <option value="0.2">0.2</option>
+                                        <option value="0.1">0.1</option>
+                                        <option value="0.0">0.0 (Lowest)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <button type="button" class="btn btn-outline-primary" onclick="generateSitemap()">
+                                    <i class="fas fa-code me-2"></i>Generate Sitemap
+                                </button>
+                                <button type="button" class="btn btn-outline-primary" onclick="copyToClipboard()">
+                                    <i class="fas fa-copy me-2"></i>Copy to Clipboard
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Generated Sitemap</h5>
+                            </div>
+                            <div class="card-body">
+                                <pre id="generatedSitemap" class="bg-light p-3 rounded"></pre>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info" role="alert">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Tip:</strong> Submit your sitemap to Google Search Console and Bing Webmaster Tools for better indexing.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer"></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load header and footer
+        fetch('../header.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('header').innerHTML = data);
+
+        fetch('../footer.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('footer').innerHTML = data);
+
+        function generateSitemap() {
+            const websiteUrl = document.getElementById('websiteUrl').value;
+            const urls = document.getElementById('urls').value.split('\n').filter(url => url.trim());
+            const changeFreq = document.getElementById('changeFreq').value;
+            const priority = document.getElementById('priority').value;
+            const lastmod = new Date().toISOString().split('T')[0];
+
+            let sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`;
+
+            urls.forEach(url => {
+                sitemap += `
+    <url>
+        <loc>${url}</loc>
+        <lastmod>${lastmod}</lastmod>
+        <changefreq>${changeFreq}</changefreq>
+        <priority>${priority}</priority>
+    </url>`;
+            });
+
+            sitemap += '\n</urlset>';
+
+            document.getElementById('generatedSitemap').textContent = sitemap;
+        }
+
+        function copyToClipboard() {
+            const sitemap = document.getElementById('generatedSitemap').textContent;
+            navigator.clipboard.writeText(sitemap).then(() => {
+                const button = document.querySelector('button[onclick="copyToClipboard()"]');
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check me-2"></i>Copied!';
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                }, 2000);
+            });
+        }
+
+        // Initialize ads
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+</body>
+</html> 

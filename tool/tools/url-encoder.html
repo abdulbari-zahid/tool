@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Encoder - Multi-Tools Website</title>
+    <meta name="description" content="Encode and decode URL strings online. Free, fast, and secure URL encoding tool with special character handling.">
+    <meta name="keywords" content="url encoder, url decoder, url encode, url decode, percent encoding">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header"></header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card tool-interface">
+                    <div class="card-body">
+                        <h1 class="text-center mb-4">URL Encoder</h1>
+                        <p class="text-center mb-4">Encode and decode URL strings</p>
+                        
+                        <!-- Ad Space -->
+                        <div class="ad-container text-center mb-4">
+                            <ins class="adsbygoogle"
+                                 style="display:block"
+                                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                                 data-ad-slot="XXXXXXXXXX"
+                                 data-ad-format="auto"
+                                 data-full-width-responsive="true"></ins>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="btn-group">
+                                    <button class="btn btn-primary" onclick="encode()">
+                                        <i class="fas fa-lock me-2"></i>Encode
+                                    </button>
+                                    <button class="btn btn-outline-primary" onclick="decode()">
+                                        <i class="fas fa-unlock me-2"></i>Decode
+                                    </button>
+                                </div>
+                                <div class="btn-group">
+                                    <button class="btn btn-outline-primary" onclick="copyToClipboard('input')">
+                                        <i class="fas fa-copy me-2"></i>Copy Input
+                                    </button>
+                                    <button class="btn btn-outline-primary" onclick="copyToClipboard('output')">
+                                        <i class="fas fa-copy me-2"></i>Copy Output
+                                    </button>
+                                    <button class="btn btn-outline-danger" onclick="clearAll()">
+                                        <i class="fas fa-trash me-2"></i>Clear
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="inputText" class="form-label">Input</label>
+                                <textarea id="inputText" class="form-control" rows="5" placeholder="Enter text to encode or URL to decode..."></textarea>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="outputText" class="form-label">Output</label>
+                                <textarea id="outputText" class="form-control" rows="5" readonly></textarea>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="stat-box p-3">
+                                    <h5>Input Length</h5>
+                                    <p id="inputLength">0</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="stat-box p-3">
+                                    <h5>Output Length</h5>
+                                    <p id="outputLength">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer"></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load header and footer
+        fetch('../header.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('header').innerHTML = data);
+
+        fetch('../footer.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('footer').innerHTML = data);
+
+        const inputText = document.getElementById('inputText');
+        const outputText = document.getElementById('outputText');
+
+        function encode() {
+            const input = inputText.value;
+            if (!input) return;
+
+            const encoded = encodeURIComponent(input);
+            outputText.value = encoded;
+            updateStats();
+        }
+
+        function decode() {
+            const input = inputText.value;
+            if (!input) return;
+
+            try {
+                const decoded = decodeURIComponent(input);
+                outputText.value = decoded;
+                updateStats();
+            } catch (error) {
+                outputText.value = 'Error: Invalid URL encoding';
+            }
+        }
+
+        function copyToClipboard(element) {
+            const text = element === 'input' ? inputText.value : outputText.value;
+            navigator.clipboard.writeText(text).then(() => {
+                const button = document.querySelector(`button[onclick="copyToClipboard('${element}')"]`);
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check me-2"></i>Copied!';
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                }, 2000);
+            });
+        }
+
+        function clearAll() {
+            inputText.value = '';
+            outputText.value = '';
+            updateStats();
+        }
+
+        function updateStats() {
+            document.getElementById('inputLength').textContent = inputText.value.length;
+            document.getElementById('outputLength').textContent = outputText.value.length;
+        }
+
+        // Initialize ads
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+</body>
+</html> 
